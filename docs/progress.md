@@ -9,8 +9,8 @@
 | 02 공식 평가항목 분석 | DONE | 20개 원문·ID 유지 |
 | 03 평가 대응 사전 설계 | DONE | 답변·근거·재현·심화 초안 20개, 시험 미실시 |
 | 04 학습 목차 검토 및 연결 | DONE | 현행 10장과 평가 ID 연결 |
-| 05 장별 따라하기 교안 | IN_PROGRESS | 현행 10장 중 제1~5장 작성 (5/10); 기존 자료 유지 |
-| 06 장별 실습 및 개발 | IN_PROGRESS | 실습 문서 5/10; 사용자 환경 실행 NOT_VERIFIED |
+| 05 장별 따라하기 교안 | IN_PROGRESS | 현행 10장 중 제1~6장 작성 (6/10); 기존 자료 유지 |
+| 06 장별 실습 및 개발 | IN_PROGRESS | 실습 문서 6/10; 사용자 환경 실행 NOT_VERIFIED |
 | 07 실제 검증 및 근거 확보 | NOT_VERIFIED | 시험 0건 |
 | 08 평가 대응 자료 최종 완성 | IN_PROGRESS | DRAFTED 20/20, 실제 증거·시연 미확인 |
 | 09 발표 및 포트폴리오 제작 | TODO | 미작성 |
@@ -54,3 +54,9 @@
 - [교안](chapters/05-memory-leak-and-guard.md) · [실습](labs/05-memory-leak-and-guard.md): 작성 완료.
 - 관련 평가 ID: B4-2-E01, B4-2-E02, B4-2-E09, B4-2-E12, B4-2-E16, B4-2-E17, B4-2-E18, B4-2-E19. 원문·추적표 보존.
 - 실제 사용자 환경 및 평가 증거 NOT_VERIFIED. 다음: 제6장. CPU 과점유와 Watchdog 분석.
+
+## 현행 제6장 작성 기록
+
+- [교안](chapters/06-cpu-spike-and-watchdog.md) · [실습](labs/06-cpu-spike-and-watchdog.md): 작성 완료.
+- 관련 평가 ID: B4-2-E03, B4-2-E04, B4-2-E10, B4-2-E13, B4-2-E17, B4-2-E19. 원문·추적표 유지.
+- 사용자 VM 실행 및 실제 증거 NOT_VERIFIED. 다음: 제7장. 교착상태와 스레드 대기 분석.

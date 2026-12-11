@@ -113,6 +113,8 @@ cd codyssey-ai-team-tools-linux-diagnostics
 
 ### 제6장. CPU 과점유와 Watchdog 분석
 
+[제6장 따라하기 교안](docs/chapters/06-cpu-spike-and-watchdog.md) · [제6장 실습](docs/labs/06-cpu-spike-and-watchdog.md) — 문서 완료, 실제 환경 미검증.
+
 - 6.1 전체 CPU 부하와 특정 프로세스 사용률의 차이
 - 6.2 CPU 급상승 구간과 보호 종료 로그 수집
 - 6.3 CPU_MAX_OCCUPY 변경 전후 종료 여부·생존 시간 비교
