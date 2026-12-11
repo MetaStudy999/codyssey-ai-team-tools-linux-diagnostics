@@ -1,5 +1,12 @@
 # codyssey-ai-team-tools-linux-diagnostics
 
+> 공통 운영 지침 V1.0.0 적용. 기존 파일 전체는 [backup/](backup/)에 원본 그대로 보관했습니다. 기존 학습 목차와 순서를 유지합니다. 아래 기존 교안은 보관 자료이며 새 기준에 따른 검증은 별도 수행합니다.
+
+- [AGENTS.md](AGENTS.md) · [미션 정보](docs/mission.md) · [진행 상태](docs/progress.md) · [기존 README](backup/README.md)
+- [이전 별도 목차](backup/MISSION-TOC.md)는 보관 자료입니다.
+- 기존 실습의 파일 경로는 backup/ 기준으로 확인하세요. 최상위 경로에서 기존 명령이 동작한다고 가정하지 마세요.
+
+
 Linux Diagnostics (리눅스 장애 진단)
 
 # 미션 B4-2. 컴퓨터가 갑자기 느려지거나 멈췄을 때 원인 찾아 고치기
@@ -8,7 +15,7 @@ Linux Diagnostics (리눅스 장애 진단)
 
 ## 제1장. 미션 이해
 
-[제1장 상세 따라하기](docs/chapter-01.md)
+[제1장 상세 따라하기](backup/docs/chapter-01.md)
 
 - 1.1 미션 소개
 - 1.2 학습 목표 및 요구사항
@@ -18,7 +25,7 @@ Linux Diagnostics (리눅스 장애 진단)
 
 ## 제2장. 개발환경 준비 및 미션 4-1 연계
 
-[제2장 상세 따라하기](docs/chapter-02.md)
+[제2장 상세 따라하기](backup/docs/chapter-02.md)
 
 - 2.1 iMac 및 OrbStack Ubuntu 환경 확인
 - 2.2 격리된 실습 환경 준비
