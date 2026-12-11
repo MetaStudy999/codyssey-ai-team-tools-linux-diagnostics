@@ -46,8 +46,8 @@ run_case() (
     ps --ppid "$runner" -o pid,ppid,rss,%cpu,stat,etime,comm >> "$out/samples.log" || true
     sleep 1
   done
-  wait "$runner"
-  rc=$?
+  rc=0
+  wait "$runner" || rc=$?
   printf 'wrapper_exit=%s elapsed_seconds=%s\n' "$rc" "$SECONDS" | tee -a "$out/conditions.txt"
   tail -n 20 "$out/console.log"
 )
