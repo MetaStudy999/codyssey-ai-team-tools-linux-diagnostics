@@ -103,6 +103,8 @@ cd codyssey-ai-team-tools-linux-diagnostics
 
 ### 제5장. 메모리 누수와 보호 종료 분석
 
+[제5장 따라하기 교안](docs/chapters/05-memory-leak-and-guard.md) · [제5장 실습](docs/labs/05-memory-leak-and-guard.md) — 문서 완료, 실제 환경 미검증.
+
 - 5.1 힙·물리 메모리·누수 증가 패턴
 - 5.2 MemoryGuard 임계치 초과 및 SELF-TERMINATED 증거
 - 5.3 OS OOM Killer와 앱 자체 종료 구분
