@@ -9,8 +9,8 @@
 | 02 공식 평가항목 분석 | DONE | 20개 원문·ID 유지 |
 | 03 평가 대응 사전 설계 | DONE | 답변·근거·재현·심화 초안 20개, 시험 미실시 |
 | 04 학습 목차 검토 및 연결 | DONE | 현행 10장과 평가 ID 연결 |
-| 05 장별 따라하기 교안 | IN_PROGRESS | 현행 10장 중 제1~6장 작성 (6/10); 기존 자료 유지 |
-| 06 장별 실습 및 개발 | IN_PROGRESS | 실습 문서 6/10; 사용자 환경 실행 NOT_VERIFIED |
+| 05 장별 따라하기 교안 | IN_PROGRESS | 현행 10장 중 제1~7장 작성 (7/10); 기존 자료 유지 |
+| 06 장별 실습 및 개발 | IN_PROGRESS | 실습 문서 7/10; 실제 제공 앱 미검증; 실제 사용자 환경 NOT_VERIFIED |
 | 07 실제 검증 및 근거 확보 | NOT_VERIFIED | 시험 0건 |
 | 08 평가 대응 자료 최종 완성 | IN_PROGRESS | DRAFTED 20/20, 실제 증거·시연 미확인 |
 | 09 발표 및 포트폴리오 제작 | TODO | 미작성 |
@@ -60,3 +60,9 @@
 - [교안](chapters/06-cpu-spike-and-watchdog.md) · [실습](labs/06-cpu-spike-and-watchdog.md): 작성 완료.
 - 관련 평가 ID: B4-2-E03, B4-2-E04, B4-2-E10, B4-2-E13, B4-2-E17, B4-2-E19. 원문·추적표 유지.
 - 사용자 VM 실행 및 실제 증거 NOT_VERIFIED. 다음: 제7장. 교착상태와 스레드 대기 분석.
+
+## 현행 제7장 작성 기록
+
+- [교안](chapters/07-deadlock-and-thread-wait.md) · [실습](labs/07-deadlock-and-thread-wait.md): 작성 완료.
+- 관련 평가 ID: B4-2-E05, B4-2-E06, B4-2-E11, B4-2-E14, B4-2-E15, B4-2-E17, B4-2-E18, B4-2-E19. 원문·추적표 유지.
+- 실제 제공 앱 미검증. 사용자 VM 및 평가 근거 NOT_VERIFIED. 다음: 제8장. 장애 분석 리포트 3건 작성.

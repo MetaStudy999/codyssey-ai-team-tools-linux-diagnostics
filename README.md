@@ -122,6 +122,8 @@ cd codyssey-ai-team-tools-linux-diagnostics
 
 ### 제7장. 교착상태와 스레드 대기 분석
 
+[제7장 따라하기 교안](docs/chapters/07-deadlock-and-thread-wait.md) · [제7장 실습](docs/labs/07-deadlock-and-thread-wait.md) — 실제 제공 앱 미검증, 사용자 환경 미검증.
+
 - 7.1 식사하는 철학자 문제와 교착상태 4대 조건
 - 7.2 PID 유지·CPU/MEM 정체·마지막 WAITING/BLOCKED 로그
 - 7.3 top -H·ps -L과 순환 자원 대기 근거
