@@ -76,6 +76,8 @@ cd codyssey-ai-team-tools-linux-diagnostics
 
 ### 제2장. 격리 환경과 선행 미션 준비
 
+[제2장 따라하기 교안](docs/chapters/02-isolation-and-prerequisites.md) · [제2장 실습](docs/labs/02-isolation-and-prerequisites.md) — 문서 작성 완료, 실제 실습 미검증.
+
 - 2.1 Linux 환경·CPU 아키텍처·제공 ZIP 확인
 - 2.2 4-1의 관제 스크립트 및 계정/포트 정책 확인
 - 2.3 실습 자원 한도·종료·복구 기준 설정
