@@ -132,6 +132,8 @@ cd codyssey-ai-team-tools-linux-diagnostics
 
 ### 제8장. 장애 분석 리포트 3건 작성
 
+[제8장 따라하기 교안](docs/chapters/08-three-incident-reports.md) · [제8장 실습](docs/labs/08-three-incident-reports.md) — 보고서 초안 3건 작성 · 실제 증거 미검증, 사용자 환경 미검증.
+
 - 8.1 GitHub Issue 형태의 Description/Evidence/Root Cause/Workaround
 - 8.2 OOM·CPU·Deadlock별 필수 증거 및 Before & After 표
 - 8.3 확인된 원인·가설·임시 조치·근본 개선 구분
