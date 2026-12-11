@@ -9,8 +9,8 @@
 | 02 공식 평가항목 분석 | DONE | 20개 원문·ID 유지 |
 | 03 평가 대응 사전 설계 | DONE | 답변·근거·재현·심화 초안 20개, 시험 미실시 |
 | 04 학습 목차 검토 및 연결 | DONE | 현행 10장과 평가 ID 연결 |
-| 05 장별 따라하기 교안 | IN_PROGRESS | 현행 10장 중 제1~2장 작성 (2/10); 기존 자료 유지 |
-| 06 장별 실습 및 개발 | IN_PROGRESS | 실습 문서 2/10; 실제 구현 및 사용자 환경 실행 NOT_VERIFIED |
+| 05 장별 따라하기 교안 | IN_PROGRESS | 현행 10장 중 제1~3장 작성 (3/10); 기존 자료 유지 |
+| 06 장별 실습 및 개발 | IN_PROGRESS | 실습 문서 3/10; 실제 사용자 환경 실행 NOT_VERIFIED |
 | 07 실제 검증 및 근거 확보 | NOT_VERIFIED | 시험 0건 |
 | 08 평가 대응 자료 최종 완성 | IN_PROGRESS | DRAFTED 20/20, 실제 증거·시연 미확인 |
 | 09 발표 및 포트폴리오 제작 | TODO | 미작성 |
@@ -36,3 +36,9 @@
 - [교안](chapters/02-isolation-and-prerequisites.md) · [실습](labs/02-isolation-and-prerequisites.md): 작성 완료.
 - 관련 기초·준비 평가 ID: B4-2-E01, B4-2-E02, B4-2-E03, B4-2-E04, B4-2-E05, B4-2-E06, B4-2-E08, B4-2-E09, B4-2-E10, B4-2-E11, B4-2-E18, B4-2-E20. 기존 추적표 및 공식 원문 유지.
 - 실제 환경 설정·앱 실행·증거·학습자 숙달: NOT_VERIFIED. 다음: 제3장. 장애 재현 앱 실행 환경 구축.
+
+## 현행 제3장 작성 기록
+
+- [교안](chapters/03-diagnostic-app-environment.md) · [실습](labs/03-diagnostic-app-environment.md): 작성 완료.
+- 관련 평가 ID: B4-2-E01, B4-2-E02, B4-2-E03, B4-2-E04, B4-2-E05, B4-2-E06, B4-2-E08, B4-2-E20. 원문 및 추적표 유지.
+- 실제 설정·실행·검증 증거·학습자 숙달: NOT_VERIFIED. 다음: 제4장. 관제 도구 및 증거 수집.

@@ -85,6 +85,8 @@ cd codyssey-ai-team-tools-linux-diagnostics
 
 ### 제3장. 장애 재현 앱 실행 환경 구축
 
+[제3장 따라하기 교안](docs/chapters/03-diagnostic-app-environment.md) · [제3장 실습](docs/labs/03-diagnostic-app-environment.md) — 문서 작성 완료, 실제 실습 미검증.
+
 - 3.1 일반 사용자와 AGENT_HOME/PORT/UPLOAD_DIR/KEY_PATH/LOG_DIR
 - 3.2 secret.key와 디렉터리 권한 및 15034 바인딩
 - 3.3 MEMORY_LIMIT 50~512·CPU_MAX_OCCUPY 10~100·MULTI_THREAD_ENABLE 설정
