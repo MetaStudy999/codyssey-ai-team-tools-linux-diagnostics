@@ -15,28 +15,28 @@
 
 ## 평가 문항별 추적 (원문 순서, 줄바꿈만 정리)
 
-| EVAL-ID | 공식 평가 문항 | 관련 REQ / TEST | 답변·시연·증거 | 상태 |
-|---|---|---|---|---|
-| B4-2-E01 | [OOM] 메모리 사용량이 선형적으로 증가하다가 프로세스가 강제 종료되는 패턴이 로그에 기록되어 있는가? | B4-2-R03 / B4-2-T03 | 미작성·미확인 | NOT_VERIFIED |
-| B4-2-E02 | [OOM] 환경변수(`MEMORY_LIMIT`) 조정 후 프로세스 생존 시간이 늘어난 Before & After 비교 결과가 있는가? | B4-2-R03 / B4-2-T03 | 미작성·미확인 | NOT_VERIFIED |
-| B4-2-E03 | [CPU] CPU 사용률이 임계치를 초과하여 프로세스가 종료되는 패턴이 로그에 기록되어 있는가? | B4-2-R04 / B4-2-T04 | 미작성·미확인 | NOT_VERIFIED |
-| B4-2-E04 | [CPU] 환경변수(`CPU_MAX_OCCUPY`) 조정 후 프로세스 종료 여부/생존 시간이 변화한 Before & After 비교 결과가 있는가? | B4-2-R04 / B4-2-T04 | 미작성·미확인 | NOT_VERIFIED |
-| B4-2-E05 | [Deadlock] 프로세스가 살아있으나(PID 존재) CPU/메모리 변화 없이 로그가 멈춘 상태를 식별했는가? | B4-2-R05 / B4-2-T05 | 미작성·미확인 | NOT_VERIFIED |
-| B4-2-E06 | [Deadlock] 환경변수(`MULTI_THREAD_ENABLE`) 조정 후 데드락 재현/회피 비교 결과가 있는가? | B4-2-R05 / B4-2-T05 | 미작성·미확인 | NOT_VERIFIED |
-| B4-2-E07 | [Format] 3건의 리포트 모두 GitHub Issue 구조(현상 → 증거 → 원인 → 조치)를 갖추고 있는가? | B4-2-R01 / B4-2-T01 | 미작성·미확인 | NOT_VERIFIED |
-| B4-2-E08 | [Evidence] 리포트에 `PID`, 로그 타임스탬프, 핵심 로그 메시지가 포함된 증거(스크린샷 또는 로그 발췌)가 첨부되어 있는가? | B4-2-R01 / B4-2-T01; B4-2-R03 / B4-2-T03; B4-2-R04 / B4-2-T04; B4-2-R05 / B4-2-T05 | 미작성·미확인 | NOT_VERIFIED |
-| B4-2-E09 | `monitor.sh`에서 메모리 증가 패턴을 추적하기 위해 사용한 명령어와 데이터 추출 방법을 구체적으로 답변할 수 있는가? | B4-2-R03 / B4-2-T03 | 미작성·미확인 | NOT_VERIFIED |
-| B4-2-E10 | 프로세스의 CPU 사용률을 확인하기 위해 선택한 도구와 적용한 옵션의 의미를 구분하여 서술할 수 있는가? | B4-2-R04 / B4-2-T04 | 미작성·미확인 | NOT_VERIFIED |
-| B4-2-E11 | 프로세스가 "살아있지만 멈춰있는 상태"를 진단하기 위해 어떤 도구를 어떤 순서로 사용했는지, 본인의 판단 흐름을 논리적으로 제시할 수 있는가? | B4-2-R05 / B4-2-T05 | 미작성·미확인 | NOT_VERIFIED |
-| B4-2-E12 | 메모리 누수가 발생했을 때 애플리케이션의 메모리 보호 정책이 해당 프로세스를 강제 종료하는 이유를 설명할 수 있는가? | B4-2-R03 / B4-2-T03 | 미작성·미확인 | NOT_VERIFIED |
-| B4-2-E13 | CPU 과점유 시 단일 프로세스를 종료하는 것이 시스템 보호에 왜 필요한지 근거를 제시할 수 있는가? | B4-2-R04 / B4-2-T04 | 미작성·미확인 | NOT_VERIFIED |
-| B4-2-E14 | 교착 상태(Deadlock)가 발생하는 원리를 "상호 배제"와 "순환 대기" 개념으로 설명할 수 있는가? | B4-2-R05 / B4-2-T05 | 미작성·미확인 | NOT_VERIFIED |
-| B4-2-E15 | 로그에서 스레드 간 순환 의존 관계(A→B, B→A)를 어떻게 파악했는지 추적 과정을 설명할 수 있는가? | B4-2-R05 / B4-2-T05 | 미작성·미확인 | NOT_VERIFIED |
-| B4-2-E16 | 만약 이번 미션의 `agent-leak-app`이 실제 운영 서버에서 동작하고 있었다면, 메모리 누수를 장애 발생 전에 탐지하기 위해    현재의 `monitor.sh`를 어떻게 개선하겠는가? | B4-2-R03 / B4-2-T03 | 미작성·미확인 | NOT_VERIFIED |
-| B4-2-E17 | 이번 미션에서 겪은 3가지 장애(OOM, CPU Spike, Deadlock) 중 실제 서비스 환경에서 가장 치명적인 것은 무엇이라고 생각하는가?    그 이유와 함께, 해당 장애를 근본적으로 예방하는 방법을 제안할 수 있는가? | B4-2-R03 / B4-2-T03; B4-2-R04 / B4-2-T04; B4-2-R05 / B4-2-T05 | 미작성·미확인 | NOT_VERIFIED |
-| B4-2-E18 | 만약 동일한 서버에서 OOM과 Deadlock이 동시에 발생했다면, 어떤 순서로 트러블슈팅을 진행하겠는가? 우선순위 판단의 근거를 설명할 수 있는가? | B4-2-R03 / B4-2-T03; B4-2-R05 / B4-2-T05 | 미작성·미확인 | NOT_VERIFIED |
-| B4-2-E19 | 이번 미션의 환경변수 조정은 임시 조치였다. 만약 소스 코드를 직접 수정할 수 있다면, 각 장애 유형별로 어떤 코드 레벨의 개선을 하겠는가? | B4-2-R03 / B4-2-T03; B4-2-R04 / B4-2-T04; B4-2-R05 / B4-2-T05 | 미작성·미확인 | NOT_VERIFIED |
-| B4-2-E20 | 다시 이 미션을 처음부터 수행한다면, 트러블슈팅 과정에서 어떤 점을 다르게 접근하겠는가? | B4-2-R01 / B4-2-T01; B4-2-R06 / B4-2-T06 | 미작성·미확인 | NOT_VERIFIED |
+| EVAL-ID | 공식 평가 문항 | 관련 REQ / TEST | 답변·시연·증거 | 학습 장 / 준비 상태 | 시험 상태 |
+|---|---|---|---|---|---|
+| B4-2-E01 | [OOM] 메모리 사용량이 선형적으로 증가하다가 프로세스가 강제 종료되는 패턴이 로그에 기록되어 있는가? | B4-2-R03 / B4-2-T03 | [answers](answers.md#b4-2-e01) · [evidence](evidence.md#b4-2-e01) · [reproduction](reproduction.md#b4-2-e01) | 4·5장 / DRAFTED | NOT_VERIFIED |
+| B4-2-E02 | [OOM] 환경변수(`MEMORY_LIMIT`) 조정 후 프로세스 생존 시간이 늘어난 Before & After 비교 결과가 있는가? | B4-2-R03 / B4-2-T03 | [answers](answers.md#b4-2-e02) · [evidence](evidence.md#b4-2-e02) · [reproduction](reproduction.md#b4-2-e02) | 5장 / DRAFTED | NOT_VERIFIED |
+| B4-2-E03 | [CPU] CPU 사용률이 임계치를 초과하여 프로세스가 종료되는 패턴이 로그에 기록되어 있는가? | B4-2-R04 / B4-2-T04 | [answers](answers.md#b4-2-e03) · [evidence](evidence.md#b4-2-e03) · [reproduction](reproduction.md#b4-2-e03) | 4·6장 / DRAFTED | NOT_VERIFIED |
+| B4-2-E04 | [CPU] 환경변수(`CPU_MAX_OCCUPY`) 조정 후 프로세스 종료 여부/생존 시간이 변화한 Before & After 비교 결과가 있는가? | B4-2-R04 / B4-2-T04 | [answers](answers.md#b4-2-e04) · [evidence](evidence.md#b4-2-e04) · [reproduction](reproduction.md#b4-2-e04) | 6장 / DRAFTED | NOT_VERIFIED |
+| B4-2-E05 | [Deadlock] 프로세스가 살아있으나(PID 존재) CPU/메모리 변화 없이 로그가 멈춘 상태를 식별했는가? | B4-2-R05 / B4-2-T05 | [answers](answers.md#b4-2-e05) · [evidence](evidence.md#b4-2-e05) · [reproduction](reproduction.md#b4-2-e05) | 4·7장 / DRAFTED | NOT_VERIFIED |
+| B4-2-E06 | [Deadlock] 환경변수(`MULTI_THREAD_ENABLE`) 조정 후 데드락 재현/회피 비교 결과가 있는가? | B4-2-R05 / B4-2-T05 | [answers](answers.md#b4-2-e06) · [evidence](evidence.md#b4-2-e06) · [reproduction](reproduction.md#b4-2-e06) | 7장 / DRAFTED | NOT_VERIFIED |
+| B4-2-E07 | [Format] 3건의 리포트 모두 GitHub Issue 구조(현상 → 증거 → 원인 → 조치)를 갖추고 있는가? | B4-2-R01 / B4-2-T01 | [answers](answers.md#b4-2-e07) · [evidence](evidence.md#b4-2-e07) · [reproduction](reproduction.md#b4-2-e07) | 8·10장 / DRAFTED | NOT_VERIFIED |
+| B4-2-E08 | [Evidence] 리포트에 `PID`, 로그 타임스탬프, 핵심 로그 메시지가 포함된 증거(스크린샷 또는 로그 발췌)가 첨부되어 있는가? | B4-2-R01 / B4-2-T01; B4-2-R03 / B4-2-T03; B4-2-R04 / B4-2-T04; B4-2-R05 / B4-2-T05 | [answers](answers.md#b4-2-e08) · [evidence](evidence.md#b4-2-e08) · [reproduction](reproduction.md#b4-2-e08) | 4·8장 / DRAFTED | NOT_VERIFIED |
+| B4-2-E09 | `monitor.sh`에서 메모리 증가 패턴을 추적하기 위해 사용한 명령어와 데이터 추출 방법을 구체적으로 답변할 수 있는가? | B4-2-R03 / B4-2-T03 | [answers](answers.md#b4-2-e09) · [evidence](evidence.md#b4-2-e09) · [reproduction](reproduction.md#b4-2-e09) | 4·5장 / DRAFTED | NOT_VERIFIED |
+| B4-2-E10 | 프로세스의 CPU 사용률을 확인하기 위해 선택한 도구와 적용한 옵션의 의미를 구분하여 서술할 수 있는가? | B4-2-R04 / B4-2-T04 | [answers](answers.md#b4-2-e10) · [evidence](evidence.md#b4-2-e10) · [reproduction](reproduction.md#b4-2-e10) | 4·6장 / DRAFTED | NOT_VERIFIED |
+| B4-2-E11 | 프로세스가 "살아있지만 멈춰있는 상태"를 진단하기 위해 어떤 도구를 어떤 순서로 사용했는지, 본인의 판단 흐름을 논리적으로 제시할 수 있는가? | B4-2-R05 / B4-2-T05 | [answers](answers.md#b4-2-e11) · [evidence](evidence.md#b4-2-e11) · [reproduction](reproduction.md#b4-2-e11) | 4·7장 / DRAFTED | NOT_VERIFIED |
+| B4-2-E12 | 메모리 누수가 발생했을 때 애플리케이션의 메모리 보호 정책이 해당 프로세스를 강제 종료하는 이유를 설명할 수 있는가? | B4-2-R03 / B4-2-T03 | [answers](answers.md#b4-2-e12) · [evidence](evidence.md#b4-2-e12) · [reproduction](reproduction.md#b4-2-e12) | 5장 / DRAFTED | NOT_VERIFIED |
+| B4-2-E13 | CPU 과점유 시 단일 프로세스를 종료하는 것이 시스템 보호에 왜 필요한지 근거를 제시할 수 있는가? | B4-2-R04 / B4-2-T04 | [answers](answers.md#b4-2-e13) · [evidence](evidence.md#b4-2-e13) · [reproduction](reproduction.md#b4-2-e13) | 6장 / DRAFTED | NOT_VERIFIED |
+| B4-2-E14 | 교착 상태(Deadlock)가 발생하는 원리를 "상호 배제"와 "순환 대기" 개념으로 설명할 수 있는가? | B4-2-R05 / B4-2-T05 | [answers](answers.md#b4-2-e14) · [evidence](evidence.md#b4-2-e14) · [reproduction](reproduction.md#b4-2-e14) | 7장 / DRAFTED | NOT_VERIFIED |
+| B4-2-E15 | 로그에서 스레드 간 순환 의존 관계(A→B, B→A)를 어떻게 파악했는지 추적 과정을 설명할 수 있는가? | B4-2-R05 / B4-2-T05 | [answers](answers.md#b4-2-e15) · [evidence](evidence.md#b4-2-e15) · [reproduction](reproduction.md#b4-2-e15) | 7·8장 / DRAFTED | NOT_VERIFIED |
+| B4-2-E16 | 만약 이번 미션의 `agent-leak-app`이 실제 운영 서버에서 동작하고 있었다면, 메모리 누수를 장애 발생 전에 탐지하기 위해    현재의 `monitor.sh`를 어떻게 개선하겠는가? | B4-2-R03 / B4-2-T03 | [answers](answers.md#b4-2-e16) · [evidence](evidence.md#b4-2-e16) · [reproduction](reproduction.md#b4-2-e16) | 4·5장 / DRAFTED | NOT_VERIFIED |
+| B4-2-E17 | 이번 미션에서 겪은 3가지 장애(OOM, CPU Spike, Deadlock) 중 실제 서비스 환경에서 가장 치명적인 것은 무엇이라고 생각하는가?    그 이유와 함께, 해당 장애를 근본적으로 예방하는 방법을 제안할 수 있는가? | B4-2-R03 / B4-2-T03; B4-2-R04 / B4-2-T04; B4-2-R05 / B4-2-T05 | [answers](answers.md#b4-2-e17) · [evidence](evidence.md#b4-2-e17) · [reproduction](reproduction.md#b4-2-e17) | 5·6·7·8장 / DRAFTED | NOT_VERIFIED |
+| B4-2-E18 | 만약 동일한 서버에서 OOM과 Deadlock이 동시에 발생했다면, 어떤 순서로 트러블슈팅을 진행하겠는가? 우선순위 판단의 근거를 설명할 수 있는가? | B4-2-R03 / B4-2-T03; B4-2-R05 / B4-2-T05 | [answers](answers.md#b4-2-e18) · [evidence](evidence.md#b4-2-e18) · [reproduction](reproduction.md#b4-2-e18) | 5·7·10장 / DRAFTED | NOT_VERIFIED |
+| B4-2-E19 | 이번 미션의 환경변수 조정은 임시 조치였다. 만약 소스 코드를 직접 수정할 수 있다면, 각 장애 유형별로 어떤 코드 레벨의 개선을 하겠는가? | B4-2-R03 / B4-2-T03; B4-2-R04 / B4-2-T04; B4-2-R05 / B4-2-T05 | [answers](answers.md#b4-2-e19) · [evidence](evidence.md#b4-2-e19) · [reproduction](reproduction.md#b4-2-e19) | 5·6·7·8장 / DRAFTED | NOT_VERIFIED |
+| B4-2-E20 | 다시 이 미션을 처음부터 수행한다면, 트러블슈팅 과정에서 어떤 점을 다르게 접근하겠는가? | B4-2-R01 / B4-2-T01; B4-2-R06 / B4-2-T06 | [answers](answers.md#b4-2-e20) · [evidence](evidence.md#b4-2-e20) · [reproduction](reproduction.md#b4-2-e20) | 2·4·8·10장 / DRAFTED | NOT_VERIFIED |
 
 ## 선택 과제와 검증 기록
 
