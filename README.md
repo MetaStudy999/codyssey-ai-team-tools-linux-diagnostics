@@ -150,6 +150,8 @@ cd codyssey-ai-team-tools-linux-diagnostics
 
 ### 제10장. 통합 검증과 실습 환경 복구
 
+[제10장 따라하기 교안](docs/chapters/10-integration-and-environment-recovery.md) · [제10장 실습](docs/labs/10-integration-and-environment-recovery.md) — 증거 파일 구조 시험 4/4 PASS, 실제 장애 및 환경 미검증.
+
 - 10.1 세 장애의 재현 조건·증거 누락 점검
 - 10.2 안전한 프로세스 종료·환경 변수 원상복구
 - 10.3 PDF 또는 GitHub 링크 제출 자료 정리

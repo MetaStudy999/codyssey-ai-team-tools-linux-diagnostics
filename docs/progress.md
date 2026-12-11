@@ -9,8 +9,8 @@
 | 02 공식 평가항목 분석 | DONE | 20개 원문·ID 유지 |
 | 03 평가 대응 사전 설계 | DONE | 답변·근거·재현·심화 초안 20개, 시험 미실시 |
 | 04 학습 목차 검토 및 연결 | DONE | 현행 10장과 평가 ID 연결 |
-| 05 장별 따라하기 교안 | IN_PROGRESS | 현행 10장 중 제1~9장 작성 (9/10); 기존 자료 유지 |
-| 06 장별 실습 및 개발 | IN_PROGRESS | 실습 문서 9/10; 선택 모의 분석 3/3 PASS; 실제 환경 NOT_VERIFIED |
+| 05 장별 따라하기 교안 | COMPLETE | 현행 10장 중 제1~10장 작성 완료 (10/10); 기존 자료 유지 |
+| 06 장별 실습 및 개발 | IN_PROGRESS | 실습 문서 10/10 작성 완료; 제10장 증거 파일 구조 시험 4/4 PASS; 실제 실습 및 보고서 NOT_VERIFIED |
 | 07 실제 검증 및 근거 확보 | NOT_VERIFIED | 시험 0건 |
 | 08 평가 대응 자료 최종 완성 | IN_PROGRESS | DRAFTED 20/20, 실제 증거·시연 미확인 |
 | 09 발표 및 포트폴리오 제작 | TODO | 미작성 |
@@ -78,3 +78,9 @@
 - [교안](chapters/09-scheduling-inference.md) · [실습](labs/09-scheduling-inference.md): 작성 완료.
 - 선택 과제 모의 로그 분석 3/3 PASS. 실제 앱 정책과 사용자 숙달 NOT_VERIFIED.
 - 공식 선택 과제 유지, 신규 평가 ID 없음. 다음: 제10장. 통합 검증과 실습 환경 복구.
+
+## 현행 제10장 작성 기록
+
+- [교안](chapters/10-integration-and-environment-recovery.md) · [실습](labs/10-integration-and-environment-recovery.md): 작성 완료. 확정 학습 목차 10/10장 완료.
+- 증거 파일 구조 모의 시험 4/4 PASS. E07/E18/E20 연결. 실제 앱 장애·환경 복구·보고서 최종 제출·사용자 숙달 NOT_VERIFIED.
+- 공식 원문·추적표 유지. 다음 단계는 실제 검증 및 근거 확보(07)이며 추가 장은 만들지 않는다.
