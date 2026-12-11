@@ -9,8 +9,8 @@
 | 02 공식 평가항목 분석 | DONE | 20개 원문·ID 유지 |
 | 03 평가 대응 사전 설계 | DONE | 답변·근거·재현·심화 초안 20개, 시험 미실시 |
 | 04 학습 목차 검토 및 연결 | DONE | 현행 10장과 평가 ID 연결 |
-| 05 장별 따라하기 교안 | NOT_VERIFIED | 기존 자료 보존, 신규 교안 미작성 |
-| 06 장별 실습 및 개발 | NOT_VERIFIED | ZIP 존재, 실제 실행·장애 분석 미검증 |
+| 05 장별 따라하기 교안 | IN_PROGRESS | 현행 10장 중 제1장 작성 (1/10); 기존 자료 유지 |
+| 06 장별 실습 및 개발 | IN_PROGRESS | 실습 문서 1/10; 실제 구현 및 실행 NOT_VERIFIED |
 | 07 실제 검증 및 근거 확보 | NOT_VERIFIED | 시험 0건 |
 | 08 평가 대응 자료 최종 완성 | IN_PROGRESS | DRAFTED 20/20, 실제 증거·시연 미확인 |
 | 09 발표 및 포트폴리오 제작 | TODO | 미작성 |
@@ -24,3 +24,9 @@
 
 ## 평가 우선 적용
 [평가 현장 안내](evaluation/EVALUATION_GUIDE.md). DRAFTED 20/20, 실제 VERIFIED/REPRODUCED/REHEARSED/READY 각 0/20. 다음은 장별 교안·실습과 해당 평가 자료 보완이다.
+
+## 현행 제1장 작성 기록
+
+- [교안](chapters/01-mission-and-os-failures.md) · [실습](labs/01-mission-and-os-failures.md): 문서 작성 완료.
+- 관련 기초 평가 ID: B4-2-E01, B4-2-E03, B4-2-E05, B4-2-E07, B4-2-E08, B4-2-E11, B4-2-E12, B4-2-E13, B4-2-E14, B4-2-E15, B4-2-E17, B4-2-E18. 기존 추적표 및 공식 원문 유지.
+- 실제 명령 실행·미션 구현·시험 증거·학습자 숙달: NOT_VERIFIED. 다음: 제2장. 격리 환경과 선행 미션 준비.

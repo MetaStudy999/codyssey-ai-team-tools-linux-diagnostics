@@ -68,6 +68,8 @@ cd codyssey-ai-team-tools-linux-diagnostics
 
 ### 제1장. 미션 이해와 운영체제 장애 원리
 
+[제1장 따라하기 교안](docs/chapters/01-mission-and-os-failures.md) · [제1장 실습](docs/labs/01-mission-and-os-failures.md) — 문서 작성 완료, 실제 실습 미검증.
+
 - 1.1 프로세스·스레드·PID와 운영체제 자원
 - 1.2 메모리 누수/OOM·CPU 과점유·교착상태 비교
 - 1.3 증거 기반 진단 흐름과 리포트 3건의 목표
