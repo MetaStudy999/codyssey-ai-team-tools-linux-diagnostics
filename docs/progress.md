@@ -9,8 +9,8 @@
 | 02 공식 평가항목 분석 | DONE | 20개 원문·ID 유지 |
 | 03 평가 대응 사전 설계 | DONE | 답변·근거·재현·심화 초안 20개, 시험 미실시 |
 | 04 학습 목차 검토 및 연결 | DONE | 현행 10장과 평가 ID 연결 |
-| 05 장별 따라하기 교안 | IN_PROGRESS | 현행 10장 중 제1~8장 작성 (8/10); 기존 자료 유지 |
-| 06 장별 실습 및 개발 | IN_PROGRESS | 실습 문서 8/10; 보고서 초안 3건 작성 · 실제 증거 미검증; 사용자 환경 NOT_VERIFIED |
+| 05 장별 따라하기 교안 | IN_PROGRESS | 현행 10장 중 제1~9장 작성 (9/10); 기존 자료 유지 |
+| 06 장별 실습 및 개발 | IN_PROGRESS | 실습 문서 9/10; 선택 모의 분석 3/3 PASS; 실제 환경 NOT_VERIFIED |
 | 07 실제 검증 및 근거 확보 | NOT_VERIFIED | 시험 0건 |
 | 08 평가 대응 자료 최종 완성 | IN_PROGRESS | DRAFTED 20/20, 실제 증거·시연 미확인 |
 | 09 발표 및 포트폴리오 제작 | TODO | 미작성 |
@@ -72,3 +72,9 @@
 - [교안](chapters/08-three-incident-reports.md) · [실습](labs/08-three-incident-reports.md): 작성 완료.
 - 보고서 초안 3건 작성 · 실제 증거 미검증. 평가 ID: B4-2-E07, B4-2-E08, B4-2-E15, B4-2-E17, B4-2-E19, B4-2-E20. 공식 추적표 유지.
 - 실제 사용자 환경 및 평가 증거 NOT_VERIFIED. 다음: 제9장. 선택 과제: 스케줄링 알고리즘 추론.
+
+## 현행 제9장 작성 기록
+
+- [교안](chapters/09-scheduling-inference.md) · [실습](labs/09-scheduling-inference.md): 작성 완료.
+- 선택 과제 모의 로그 분석 3/3 PASS. 실제 앱 정책과 사용자 숙달 NOT_VERIFIED.
+- 공식 선택 과제 유지, 신규 평가 ID 없음. 다음: 제10장. 통합 검증과 실습 환경 복구.

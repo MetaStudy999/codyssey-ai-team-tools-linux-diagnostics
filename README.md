@@ -141,6 +141,8 @@ cd codyssey-ai-team-tools-linux-diagnostics
 
 ### 제9장. 선택 과제: 스케줄링 알고리즘 추론
 
+[제9장 따라하기 교안](docs/chapters/09-scheduling-inference.md) · [제9장 실습](docs/labs/09-scheduling-inference.md) — 선택 모의 분석 3/3 PASS, 실제 환경 미검증.
+
 - 9.1 타임스탬프·스레드 작업 순서와 교체 주기
 - 9.2 Round-Robin·FCFS·Priority 비교
 - 9.3 관측 패턴에 따른 가설 및 서비스별 장단점
