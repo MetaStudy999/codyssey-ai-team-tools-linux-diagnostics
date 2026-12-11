@@ -89,3 +89,7 @@ free -m
 - [ ] 관련 평가 질문에 직접 답변
 
 실제 날짜·환경·커밋·출력: 미기록. 사용자 직접 재현: NOT_VERIFIED.
+
+### 제공 ZIP 독립 검증 기록
+
+2026-12-12, 제공된 로컬 ZIP의 Git blob SHA-1을 계산하여 GitHub의 agent-app-leak.zip와 일치함을 확인: f358efd928d694b80f1260e971179f90c2d88f93. Python zipfile CRC 검사 정상(손상 항목 없음). 실제 바이너리 항목: agent-leak-app-x86, agent-leak-app-arm64 (원문 표기와 실제 이름을 구분). __MACOSX 항목은 실행 파일이 아니다. 이 검사는 압축 파일의 동일성·무결성에 한정되며 실행 또는 장애 재현 성공은 아니다.
