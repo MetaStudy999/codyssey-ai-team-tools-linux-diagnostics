@@ -94,6 +94,8 @@ cd codyssey-ai-team-tools-linux-diagnostics
 
 ### 제4장. 관제 도구 및 증거 수집
 
+[제4장 따라하기 교안](docs/chapters/04-monitoring-and-evidence.md) · [제4장 실습](docs/labs/04-monitoring-and-evidence.md) — 문서 완료, 실제 환경 미검증.
+
 - 4.1 monitor.sh와 프로세스별 CPU·물리 메모리 측정
 - 4.2 ps/top/htop/pstree 및 스레드 도구 옵션
 - 4.3 PID·타임스탬프·로그·캡처 기록과 비교 조건 통제
