@@ -23,6 +23,8 @@ case "$kind" in
   oom-after) memory=256 ;;
   cpu-before) cpu=30 ;;
   cpu-after|cpu-after-tty) cpu=80 ;;
+  cpu-80-threads) cpu=80 ;;
+  cpu-100-threads) cpu=100 ;;
   deadlock-before) threads=true ;;
   deadlock-after) ;;
   deadlock-before-low) threads=true; cpu=30 ;;
@@ -78,6 +80,7 @@ printf '%s\n' 'agent-core:x:1001:agent-admin' > "$work/group"
     "$(sha256sum < "$monitor" | cut -d ' ' -f 1)"
 } > "$out/conditions.txt"
 cat "$control/memory.events" > "$out/memory.before"
+if [[ $kind == cpu-*-threads ]]; then cat "$control/cpu.stat" > "$out/cpu.before"; fi
 
 rc=0
 timeout --kill-after=5s "$((duration + 15))s" \
@@ -108,7 +111,7 @@ case "$kind" in
   *) bash /input/diagnostics.sh preflight "$app" > "$out/preflight.log" 2>&1 ;;
 esac
 
-runner= listener= collector= watcher=
+runner= listener= collector= watcher= thread_sampler=
 stop_app() {
   local pid
   for pid in "$listener" "$runner"; do
@@ -121,7 +124,7 @@ stop_app() {
 }
 trap stop_app EXIT
 start=$SECONDS
-if [[ $kind == cpu-after-tty ]]; then
+if [[ $kind == cpu-after-tty || $kind == cpu-*-threads ]]; then
   script -q -e -c "exec $app" /dev/null > "$out/console.log" 2>&1 &
 else
   "$app" > "$out/console.log" 2>&1 &
@@ -138,6 +141,11 @@ while kill -0 "$runner" 2>/dev/null; do
         printf '%s\n' "$row" > "$out/listener.during"
         bash /input/diagnostics.sh collect "$listener" "$out/pid-samples" "$duration" 1 > "$out/collector.log" 2>&1 &
         collector=$!
+        if [[ $kind == cpu-*-threads ]]; then
+          stdbuf -oL top -b -H -w 120 -d 0.1 -n "$((duration * 10))" -p "$listener" \
+            > "$out/top-threads.log" 2> "$out/top-threads.error" &
+          thread_sampler=$!
+        fi
         (
           while [[ /proc/$listener/exe -ef $app ]]; do
             /input/monitor.sh || break
@@ -159,6 +167,10 @@ elapsed=$((SECONDS - start))
 if [[ $reason != app_exit ]]; then stop_app; fi
 app_rc=0
 wait "$runner" || app_rc=$?
+if [[ -n $thread_sampler ]]; then
+  if [[ /proc/$thread_sampler/exe -ef /usr/bin/top ]]; then kill -TERM "$thread_sampler" 2>/dev/null || true; fi
+  wait "$thread_sampler" || true
+fi
 if [[ -n $collector ]]; then wait "$collector" || true; fi
 if [[ -n $watcher ]]; then wait "$watcher" || true; fi
 trap - EXIT
@@ -170,6 +182,7 @@ for exe in /proc/[0-9]*/exe; do [[ ! $exe -ef $app ]] || exit 1; done
 printf 'cleanup=PASS\n' >> "$out/conditions.txt"
 ISOLATED
 cat "$control/memory.events" > "$out/memory.after"
+if [[ $kind == cpu-*-threads ]]; then cat "$control/cpu.stat" > "$out/cpu.after"; fi
 printf 'harness_exit_code=%s\n' "$rc" >> "$out/conditions.txt"
 printf 'Case %s, capture exit %s, evidence %s\n' "$kind" "$rc" "$out"
 exit "$rc"

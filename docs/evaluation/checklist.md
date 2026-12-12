@@ -2,7 +2,17 @@
 
 사용자 직접 수행과 실제 증거 검증 후 체크한다.
 
-[공식 평가](criteria.md) · [추적표](traceability.md) · [평가 현장 안내](EVALUATION_GUIDE.md). 사전 설계 DRAFTED, 실제 시험 NOT_VERIFIED.
+[공식 평가](criteria.md) · [기술 검증 상태](traceability.md) · [기존 모의 평가 질문](rehearsal.md)
+
+## 재현 전후 확인
+
+- [ ] 저장소에서 [보존 로그 확인 명령](reproduction.md#메모리-로그)의 실행 위치와 파일을 확인한다.
+- [ ] 메모리·CPU·교착상태 사례에서 PID, UTC 시각과 종료 또는 생존 근거가 같은 실행인지 대조한다.
+- [ ] CPUWorker 부하, PID 구간 CPU, 0.1초 스레드 표본 및 cgroup 제한을 구분하고 E03의 상태를 말한다.
+- [ ] 앱 재실행이 필요한 경우 승인 격리 환경의 상한과 신규 출력 폴더를 확인한 뒤 실행한다. 실습 후 빈 `listener.after`와 `cleanup=PASS`를 확인한다.
+- [ ] 기술 판정과 학습자 직접 설명·재현·공식 평가 결과를 구분해 기록한다.
+
+## 문항별 직접 수행
 
 - [ ] B4-2-E01: 질의·설명·근거·재현/설명 검증·심화·사용자 직접 수행 — [카드](EVALUATION_GUIDE.md#b4-2-e01)
 - [ ] B4-2-E02: 질의·설명·근거·재현/설명 검증·심화·사용자 직접 수행 — [카드](EVALUATION_GUIDE.md#b4-2-e02)

@@ -1,6 +1,6 @@
 # B4-2 요구사항·평가·검증 추적표
 
-[공식 요구사항](../mission.md) · [공식 평가 원문](criteria.md). 내부 ID이며 공식 배점이 아니다. 세부 조건은 원문을 우선한다. [제공 앱 격리 검증](../evidence/2026-12-12-b4-2.md) · [미션 진행 기록](../progress.md#mission-next-20261212-02).
+[공식 요구사항](../mission.md) · [공식 평가 원문](criteria.md). 내부 ID이며 공식 배점이 아니다. 세부 조건은 원문을 우선한다. 문항별 답변·설명·근거·재현은 [평가 현장 안내](EVALUATION_GUIDE.md), 최신 시험은 [미션 진행 기록](../progress.md#mission-final-prep-20261212-03)에 있다.
 
 ## 필수 요구사항 및 시험 계획
 
@@ -9,7 +9,7 @@
 | B4-2-R01 | 2.1~2.3 | PDF 또는 저장소 링크·Issue 형태 리포트 3건·필수 증거 및 비교 | B4-2-T01: 3건의 템플릿·증거·결과 확인 | [OOM](../reports/oom.md) · [CPU](../reports/cpu.md) · [Deadlock](../reports/deadlock.md) | NOT_VERIFIED (실제 PID CPU 급등 증거) |
 | B4-2-R02 | 4.1 | 일반 계정·필수 환경변수·15034·secret.key·권한·범위 | B4-2-T02: 정상 부트 및 잘못된 조건 실패 검증 | [제공 앱 부트 및 오류 시험 10건](../evidence/2026-12-12-b4-2.md#제한-및-부트-관측) | PASS (x86_64 격리) |
 | B4-2-R03 | 4.2 | 물리 메모리 상승·MemoryGuard 종료·MEMORY_LIMIT 비교(최소 2회) | B4-2-T03: 프로세스 메모리 추이 및 종료 전후 로그/생존시간 | [RSS·종료 및 17→32초](../reports/oom.md) | PASS |
-| B4-2-R04 | 4.3 | 프로세스별 CPU 급증·Watchdog 보호 종료·CPU_MAX_OCCUPY 비교 | B4-2-T04: CPU 수치·SIGTERM 등 로그·생존시간 | [PID CPU 실측과 앱 Watchdog](../reports/cpu.md) | FAIL (실제 PID CPU 급등 미관측) |
+| B4-2-R04 | 4.3 | 프로세스별 CPU 급증·Watchdog 보호 종료·CPU_MAX_OCCUPY 비교 | B4-2-T04: CPU 수치·SIGTERM 등 로그·생존시간 | [PID 1초·스레드 0.1초 실측과 앱 Watchdog](../evidence/2026-12-12-b4-2-cpu-retest.md#관측-결과) | FAIL (실제 PID 과점유 임계치 초과 미관측) |
 | B4-2-R05 | 4.4 | PID 유지·자원/로그 정체·스레드 대기·MULTI_THREAD_ENABLE 비교 | B4-2-T05: ps/top -H/ps -L 및 마지막 로그 비교 | [PID 유지·순환 대기·모드 변경](../reports/deadlock.md) | PASS |
 | B4-2-R06 | 6~7 | 격리 실행·역공학 금지·표준 Linux 도구 | B4-2-T06: 환경/도구·제약 준수 확인 | [격리 상한·커널 OOM 및 복구](../evidence/2026-12-12-b4-2.md#결과-집계-및-복구) | PASS (x86_64 격리) |
 
@@ -19,7 +19,7 @@
 |---|---|---|---|---|---|
 | B4-2-E01 | [OOM] 메모리 사용량이 선형적으로 증가하다가 프로세스가 강제 종료되는 패턴이 로그에 기록되어 있는가? | B4-2-R03 / B4-2-T03 | [answers](answers.md#b4-2-e01) · [evidence](evidence.md#b4-2-e01) · [reproduction](reproduction.md#b4-2-e01) · [실측 근거](../reports/oom.md) | 4·5장 / DRAFTED | PASS |
 | B4-2-E02 | [OOM] 환경변수(`MEMORY_LIMIT`) 조정 후 프로세스 생존 시간이 늘어난 Before & After 비교 결과가 있는가? | B4-2-R03 / B4-2-T03 | [answers](answers.md#b4-2-e02) · [evidence](evidence.md#b4-2-e02) · [reproduction](reproduction.md#b4-2-e02) · [실측 근거](../reports/oom.md) | 5장 / DRAFTED | PASS |
-| B4-2-E03 | [CPU] CPU 사용률이 임계치를 초과하여 프로세스가 종료되는 패턴이 로그에 기록되어 있는가? | B4-2-R04 / B4-2-T04 | [answers](answers.md#b4-2-e03) · [evidence](evidence.md#b4-2-e03) · [reproduction](reproduction.md#b4-2-e03) · [실측 근거](../reports/cpu.md) | 4·6장 / DRAFTED | FAIL (실제 PID CPU 급등 미관측) |
+| B4-2-E03 | [CPU] CPU 사용률이 임계치를 초과하여 프로세스가 종료되는 패턴이 로그에 기록되어 있는가? | B4-2-R04 / B4-2-T04 | [answers](answers.md#b4-2-e03) · [evidence](evidence.md#b4-2-e03) · [reproduction](reproduction.md#b4-2-e03) · [두 차례 재시험](../evidence/2026-12-12-b4-2-cpu-retest.md#관측-결과) | 4·6장 / DRAFTED | FAIL (실제 PID 과점유 임계치 초과 미관측) |
 | B4-2-E04 | [CPU] 환경변수(`CPU_MAX_OCCUPY`) 조정 후 프로세스 종료 여부/생존 시간이 변화한 Before & After 비교 결과가 있는가? | B4-2-R04 / B4-2-T04 | [answers](answers.md#b4-2-e04) · [evidence](evidence.md#b4-2-e04) · [reproduction](reproduction.md#b4-2-e04) · [실측 근거](../reports/cpu.md) | 6장 / DRAFTED | PASS (종료 여부·시간 비교) |
 | B4-2-E05 | [Deadlock] 프로세스가 살아있으나(PID 존재) CPU/메모리 변화 없이 로그가 멈춘 상태를 식별했는가? | B4-2-R05 / B4-2-T05 | [answers](answers.md#b4-2-e05) · [evidence](evidence.md#b4-2-e05) · [reproduction](reproduction.md#b4-2-e05) · [실측 근거](../reports/deadlock.md) | 4·7장 / DRAFTED | PASS |
 | B4-2-E06 | [Deadlock] 환경변수(`MULTI_THREAD_ENABLE`) 조정 후 데드락 재현/회피 비교 결과가 있는가? | B4-2-R05 / B4-2-T05 | [answers](answers.md#b4-2-e06) · [evidence](evidence.md#b4-2-e06) · [reproduction](reproduction.md#b4-2-e06) · [실측 근거](../reports/deadlock.md) | 7장 / DRAFTED | PASS |

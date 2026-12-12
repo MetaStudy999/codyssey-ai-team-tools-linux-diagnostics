@@ -180,7 +180,7 @@ OOM 최소 2회 실행 및 MEMORY_LIMIT 비교, CPU 사용률 급증 및 Watchdo
 ## 16. 평가 준비
 [공식 평가 원문](docs/evaluation/criteria.md) · [요구사항 및 평가 추적표](docs/evaluation/traceability.md) · [미션 요구사항](docs/mission.md)
 
-공식 체크리스트 20문항을 원문 순서대로 매핑했다. 문항별 평가 사전 설계 및 학습 장 연결을 반영했다. 실제 구현 근거와 실행·재현은 미검증이다.
+공식 체크리스트 20문항의 순서를 유지하고 문항별 답변·설명·제품 근거·재현 명령을 연결했다. 기술·형식 기준 7/20을 검증했다. 학습자 직접 수행과 공식 평가는 미실시다.
 
 [실전 평가 안내](docs/evaluation/EVALUATION_GUIDE.md) · [답변 초안](docs/evaluation/answers.md) · [근거 목록](docs/evaluation/evidence.md) · [재현 계획](docs/evaluation/reproduction.md) · [모의 평가](docs/evaluation/rehearsal.md). 공식 채점 방식 및 점수는 확인되지 않았다.
 
@@ -193,9 +193,9 @@ OOM 최소 2회 실행 및 MEMORY_LIMIT 비교, CPU 사용률 급증 및 Watchdo
 ## 19. 발표 및 포트폴리오
 장애 진단 및 문제 해결 역량: 세 가지 실제 장애의 증거와 조치 전후 비교, 판단 흐름, 개선 제안을 기록한다.
 
-발표 슬라이드·대본 및 실제 리허설은 미작성. 심화 질문 초안은 평가 안내에 연결했다. 공개 시 실제 개인 기여·AI 협업·검증 증거 및 교육 자료 재배포 권한을 구분해 기록한다.
+[슬라이드](docs/presentation/slides.md) · [발표 대본](docs/presentation/script.md) · [핵심 시연](docs/presentation/demo.md) · [포트폴리오 요약](docs/presentation/portfolio.md) · [학습자 리허설 체크리스트](docs/evaluation/checklist.md). 발표와 리허설 직접 수행은 미실시다.
 
 ## 20. 개발 이력 및 참고 자료
-기존 1~2장 교안과 공식 원문·평가를 보존했다. ZIP 존재는 확인했지만 바이너리 실행·개인 기여·장애 시험은 미검증.
+기존 교안과 공식 원문·평가를 보존했다. x86_64 격리 시험에서 메모리 보호 종료와 교착상태를 검증했다. CPU의 Watchdog 보호 종료는 확인했고 실제 PID 과점유 기준은 미충족이다. [최종 준비 기록](docs/progress.md#mission-final-prep-20261212-03)
 
 [Git 이력](https://github.com/MetaStudy999/codyssey-ai-team-tools-linux-diagnostics/commits/main/) · [원본 백업](backup/) · [이전 목차 원본(참고)](backup/README.md) · [공통 운영 지침](AGENTS.md). 기술 선택 기록·라이선스·사용자 직접 수행 기록은 확인 후 반영한다.

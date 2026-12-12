@@ -11,10 +11,10 @@
 | 04 학습 목차 검토 및 연결 | DONE | 현행 10장과 평가 ID 연결 |
 | 05 장별 따라하기 교안 | COMPLETE | 현행 10장 중 제1~10장 작성 완료 (10/10); 기존 자료 유지 |
 | 06 장별 실습 및 개발 | IN_PROGRESS | 실습 문서 10/10, 기존 사전 점검·PID 관측 도구, 격리 앱 시험기와 실측 보고서 3건 |
-| 07 실제 검증 및 근거 확보 | IN_PROGRESS | 격리 기능 판정 14 PASS / 1 FAIL. 필수 요구 4/6 검증, 실제 PID CPU 급등 미관측 |
-| 08 평가 대응 자료 최종 완성 | IN_PROGRESS | 기능·증거·형식 7/20 검증. 학습자 직접 수행 및 설명 0/20 |
-| 09 발표 및 포트폴리오 제작 | TODO | 미작성 |
-| 10 독립 모의 평가 및 최종 인수 | TODO | 사용자 수행 미실시 |
+| 07 실제 검증 및 근거 확보 | IN_PROGRESS | 기존 기능 판정 14 PASS / 1 FAIL, 필수 4/6. CPU 재시험 2건에서 실제 과점유 임계치 초과 미관측 |
+| 08 평가 대응 자료 최종 완성 | IN_PROGRESS | 문항별 답변·설명·근거·재현 20/20 연결. 기술·증거·형식 7/20 검증, E03 미충족 |
+| 09 발표 및 포트폴리오 제작 | DONE | Markdown 슬라이드·대본·증거 시연·포트폴리오 정리. 발표 직접 수행은 미실시 |
+| 10 독립 모의 평가 및 최종 인수 | IN_PROGRESS | 20개 기존 질문과 재현 체크리스트 준비. 사용자 수행·독립 검증 미실시 |
 
 ## 문서 표준화
 초기 표준화 6종 반영 후 사용자 요청에 따라 AGENTS/README_TEMPLATE/README/mission-profile/progress 5종 갱신. 추적표·공식 원문·백업 유지. 이번 범위는 개발·배포·실습이 아님. 다음 작업은 승인된 장 또는 요청 범위만 수행한다.
@@ -190,3 +190,29 @@ Linux `7.2.12-orbstack-00394-gbecdd6130068` x86_64, Bash 5.2.21, procps-ng 4.0.4
 | B4-2-E20 | NOT_VERIFIED. 격리 포트·PID 복구 완료 확인, 학습자 회고 및 설명 미실시 |
 
 필수 요구는 R02·R03·R05·R06 **4/6**을 검증했다. R04의 실제 PID CPU 급등이 남아 있으며 R01의 세 보고서 중 CPU 증거도 같은 항목의 영향을 받는다. 승인된 환경에서 관측 가능한 실제 과점유 조건 또는 제공 측의 재현 절차를 확보한 후 T04를 재시험하고, 결과를 CPU 보고서에 추가한다. x86_64 격리 시험 기준이며 ARM64와 학습자 환경·직접 수행은 미검증이다.
+
+## MISSION-FINAL-PREP-20261212-03
+
+2026-12-12 KST. 기존 브랜치 `codex/b4-2-mission-dev-20261212-01`의 작업 트리가 깨끗했고 시작 HEAD와 원격은 `67d03b2e4de733d944a27b2fac811c0688b28aa9`로 일치했다. 각 10장의 교안·실습과 평가 20개, 공식 원문·백업·제공 바이너리를 보존했다. 이번 실행은 CPU 사례 2건이다. 메모리 및 교착상태의 근거는 기존 실측 기록을 사용했다.
+
+### CPU 재시험 및 판정
+
+동일 제공 앱과 4-1 관제 파일을 사용했다. `CPU_MAX_OCCUPY=80`에서 0.1초 스레드 관측을 추가하고, 다음 실행에서 공식 설정 상한인 100%로 변경했다. CPU 1개·메모리 768 MiB·스왑 0·48 태스크와 전용 네트워크를 모두 유지했다. [실행 명령·원본 경로·발췌](evidence/2026-12-12-b4-2-cpu-retest.md)
+
+| 명령 또는 검사 | 실제 결과 | 상태 |
+|---|---|---|
+| `systemd-run --user ... /bin/bash tests/diagnostics-live.sh cpu-80-threads` | 28초 후 Watchdog SIGTERM. PID 1초 최고 4.95%, 스레드 0.1초 최고 30.0%. cgroup 제한 1회, 561 µs | FAIL (실제 PID 과점유) |
+| 같은 명령의 `cpu-100-threads` | 39초 후 Watchdog SIGTERM. PID 1초 최고 4.95%, 스레드 0.1초 최고 50.0%(두 표본). cgroup 제한 증가 0회 | FAIL (실제 PID 과점유) |
+| 두 사례에서 `conditions.txt`, `listener.after`, `memory.before`, `memory.after`, `top-threads.error` 확인 | 앱 PID·포트 정리 2/2, cgroup OOM 변화 없이 수집 완료 | PASS (정리 및 수집) |
+| `bash -n tests/diagnostics-live.sh`, `shellcheck tests/diagnostics-live.sh`, `git diff --check` | 구문·정적 검사와 변경 검사 종료 0 | PASS |
+| 발표·평가 자료의 링크, 20문항 원문, 시연 명령 확인 | 기존 10장/20문항 유지, 저장된 증거를 읽는 명령과 문서 구조 확인 | PASS (자료) |
+
+이번 CPU 과점유 재시험 판정은 **0 PASS / 2 FAIL**이다. 같은 요구의 두 재시험 결과는 별도 집계하며, 기존 기능 판정 14 PASS / 1 FAIL과 필수 요구 4/6은 유지했다. `T04/R04/E03`은 FAIL, `R01`은 CPU 필수 증거가 남아 NOT_VERIFIED다. Watchdog 종료와 `E04` 설정 전후 비교는 기존 PASS 근거를 유지한다. 공급자 조치는 이 빌드에서 실제 PID 과점유를 일으키는 공식 재현 절차와 지표·임계치 정의를 요청하는 것이다.
+
+### 단계 08–10 산출물
+
+- **08 진행 중.** 기존 평가 ID별 [답변·설명·근거·재현](evaluation/EVALUATION_GUIDE.md)을 20/20 연결했다. PASS는 E01·E02·E04~E08, FAIL은 E03, 나머지 12개는 NOT_VERIFIED다. 학습자 설명·재현 및 공식 평가는 미실시다.
+- **09 자료 완료.** [슬라이드](presentation/slides.md), [대본](presentation/script.md), [실측 로그 시연 절차](presentation/demo.md), [포트폴리오](presentation/portfolio.md)를 작성했다. 포트폴리오에는 실제 수행 범위와 확인되지 않은 기여를 표시했다.
+- **10 준비만 완료.** 기존 [모의 평가 질문](evaluation/rehearsal.md)과 [직접 재현 체크리스트](evaluation/checklist.md)를 연결했다. 학습자 직접 수행과 독립 검증은 미실시다.
+
+변경 파일은 `tests/diagnostics-live.sh`, `README.md`, `docs/progress.md`, `docs/reports/cpu.md`, `docs/evidence/2026-12-12-b4-2-cpu-retest.md`, `docs/evaluation/{EVALUATION_GUIDE,answers,explanations,evidence,reproduction,traceability,rehearsal,checklist}.md`, `docs/presentation/{slides,script,demo,portfolio}.md`다.
