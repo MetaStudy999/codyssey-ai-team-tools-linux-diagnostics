@@ -11,7 +11,7 @@
 | 04 학습 목차 검토 및 연결 | DONE | 현행 10장과 평가 ID 연결 |
 | 05 장별 따라하기 교안 | COMPLETE | 현행 10장 중 제1~10장 작성 완료 (10/10); 기존 자료 유지 |
 | 06 장별 실습 및 개발 | IN_PROGRESS | 실습 문서 10/10, 기존 사전 점검·PID 관측 도구, 격리 앱 시험기와 실측 보고서 3건 |
-| 07 실제 검증 및 근거 확보 | IN_PROGRESS | 기존 기능 판정 14 PASS / 1 FAIL, 필수 4/6. CPU 재시험 2건에서 실제 과점유 임계치 초과 미관측 |
+| 07 실제 검증 및 근거 확보 | IN_PROGRESS | 기존 기능 판정 14 PASS / 1 FAIL, 필수 4/6. CPU 재시험 2건 FAIL, 추가 검증은 공급자 조건 확인까지 BLOCKED |
 | 08 평가 대응 자료 최종 완성 | IN_PROGRESS | 문항별 답변·설명·근거·재현 20/20 연결. 기술·증거·형식 7/20 검증, E03 미충족 |
 | 09 발표 및 포트폴리오 제작 | DONE | Markdown 슬라이드·대본·증거 시연·포트폴리오 정리. 발표 직접 수행은 미실시 |
 | 10 독립 모의 평가 및 최종 인수 | IN_PROGRESS | 20개 기존 질문과 재현 체크리스트 준비. 사용자 수행·독립 검증 미실시 |
@@ -216,3 +216,17 @@ Linux `7.2.12-orbstack-00394-gbecdd6130068` x86_64, Bash 5.2.21, procps-ng 4.0.4
 - **10 준비만 완료.** 기존 [모의 평가 질문](evaluation/rehearsal.md)과 [직접 재현 체크리스트](evaluation/checklist.md)를 연결했다. 학습자 직접 수행과 독립 검증은 미실시다.
 
 변경 파일은 `tests/diagnostics-live.sh`, `README.md`, `docs/progress.md`, `docs/reports/cpu.md`, `docs/evidence/2026-12-12-b4-2-cpu-retest.md`, `docs/evaluation/{EVALUATION_GUIDE,answers,explanations,evidence,reproduction,traceability,rehearsal,checklist}.md`, `docs/presentation/{slides,script,demo,portfolio}.md`다.
+
+## MISSION-CLOSEOUT-20261212-04
+
+2026-12-12 KST. 기존 브랜치 `codex/b4-2-mission-dev-20261212-01`의 로컬·원격 시작 HEAD `40f45248ea8eb109822eca5d99fd81bc17f55215`와 깨끗한 작업 트리를 확인했다. T04/R04/E03만 검토했다. 10장 교안, 평가 20개, 공식 원문, 제공 파일 및 기존 관측 기록을 기준으로 삼았다.
+
+| 확인 | 명령·자료 | 결과 |
+|---|---|---|
+| 제공 원문 및 빌드 | `docs/mission.md` §4.1·4.3·8.2·9, Notion 따라하기·평가 참고 자료, `git hash-object`, `sha256sum`, `unzip -tq`, x86 항목의 `file -` | ZIP 및 x86 해시 일치. 동일 빌드의 릴리스 버전·공식 과점유 재현 입력·내부 지표 산식 미확인 |
+| 보존 로그만 재검산 | `python3 - /tmp/b4-2-final-prep-20261212.Zux6FM7J`로 이전 80%·100% 실행 자료 대조 | PASS. Watchdog SIGTERM과 PID 1초 최고 4.95% 두 건, 스레드 최고 30.0%·50.0%, 해당 cgroup 제한 1회·0회를 확인 |
+| 새 앱 실행 T04 | 실행 0건 | BLOCKED. 기존 실행과 구별되는 공식 재현 조건 미확보. 이전 두 실측의 FAIL 판정 유지 |
+
+실행 결과 재검산, 조건 대조, 공급자 질문과 회신 요청 자료는 [CPU 공급자 확인 문서](evidence/2026-12-12-b4-2-cpu-closeout.md)에 있다. T04/R04/E03은 추가 검증 `BLOCKED`, R01은 CPU 필수 실측이 없어 `NOT_VERIFIED`다. 이전 Watchdog 종료와 E04 결과는 유효하다. 새 시험은 승인된 격리·상한·복구 안에서 판정할 수 있는 공식 조건이 확인된 경우에만 가능하다.
+
+변경 범위는 이 진행 기록, CPU 확인 문서, CPU 보고서 및 E03 평가 안내·추적표다. 원격 저장소는 공개 상태이며 이번 공급자 확인 초안이 포함된 변경은 외부 전송 금지 범위에 따라 로컬 브랜치에만 기록한다.

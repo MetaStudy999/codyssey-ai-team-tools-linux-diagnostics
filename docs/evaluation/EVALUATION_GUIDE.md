@@ -45,7 +45,7 @@
 
 [answers](answers.md#b4-2-e03) · [explanations](explanations.md#b4-2-e03) · [evidence](evidence.md#b4-2-e03) · [reproduction](reproduction.md#b4-2-e03) · [expert-qa](expert-qa.md#b4-2-e03)
 
-**검증 상태** FAIL — 실제 PID 과점유 임계치 초과 미관측. 학습자 직접 설명·시연 및 공식 평가 미실시.
+**검증 상태** 현재 BLOCKED. 이전 두 시험의 FAIL 근거는 실제 PID 과점유 임계치 초과 미관측이다. 학습자 직접 설명·시연 및 공식 평가는 미실시다. [공급자 확인 문서](../evidence/2026-12-12-b4-2-cpu-closeout.md)
 
 ## B4-2-E04
 
