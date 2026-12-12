@@ -1,27 +1,26 @@
-# [Bug] Deadlock — 스레드 순환 대기 관측 대기
+# [Bug] Deadlock — 두 워커가 서로 보유한 자원을 기다림
 
 ## 1. Description (현상 설명)
 
-**NOT_VERIFIED.** 제공 바이너리의 ZIP 무결성을 확인했다. 앱은 실행하지 않아 PID 유지 상태의 응답 정지와 작업 진척 여부는 미관측이다. 4-1 실제 관제 근거와 자원 상한·복구 수단이 확인된 전용 실행 환경이 필요하다. [시험 기록](../progress.md#mission-dev-20261212-01)
+2026-12-12 UTC, 자원 제한 격리 환경에서 `MULTI_THREAD_ENABLE=true`로 앱을 실행했다. 두 워커가 작업을 시작한 뒤 `BLOCKED` 상태에 머물렀다. 마지막 로그가 기록된 뒤 약 50초 동안 리슨 PID 18은 살아 있었고 워커 작업 로그가 더 기록되지 않았다. [격리 검증 기록](../evidence/2026-12-12-b4-2.md#교착상태-관측)
 
 ## 2. Evidence & Logs (증거 자료)
 
-- `samples.log`에서 같은 PID의 연속 생존과 RSS 추이를 확인한다. `cpu.log`에서 구간 CPU를, `threads.log`의 `ps -L` 스냅샷에서 스레드 ID, 상태 및 커널 대기 지점을 확인한다.
-- `console.log`와 앱 로그에 실제로 기록된 마지막 시각, `WAITING`/`BLOCKED` 메시지, 스레드별 보유 자원과 요청 자원을 수집한다. 정체 구간에 진행 로그 또는 작업 응답이 있었는지 대조한다.
-- 실제 PID, 스레드 대기, 마지막 앱 로그는 미확보다. [재현 절차](../labs/07-deadlock-and-thread-wait.md)
+- `deadlock-before-low/console.log`의 마지막 기록은 04:58:01.215 UTC였다. 워커 1은 `Shared_Memory_A`를 보유한 채 `Socket_Pool_B`를, 워커 2는 `Socket_Pool_B`를 보유한 채 `Shared_Memory_A`를 기다렸다.
+- 04:58:02~04:58:51 UTC에 PID 18의 구간 CPU 표본 50개가 모두 0.00%였고 RSS는 18,148~18,320 KiB에 머물렀다. `ps -L`에서 LWP 330·331의 `futex_wait`가 첫 정체 표본과 마지막 표본에 모두 나타났다. [재현 절차](../labs/07-deadlock-and-thread-wait.md)
 
 ## 3. Root Cause Analysis (원인 분석)
 
-가설은 각 스레드가 서로 배타적인 자원을 잡은 채 상대의 자원을 기다리는 순환 대기다. 실제 로그에서 보유자와 요청자를 연결해 순환을 확인해야 한다. PID 생존, CPU 정체, 대기 지점만으로는 정상 유휴 상태나 입출력 대기 가능성도 남는다.
+앱 로그의 보유·요청 관계는 워커 1 → `Socket_Pool_B` → 워커 2 → `Shared_Memory_A` → 워커 1의 순환을 이룬다. 프로세스 생존과 반복된 커널 대기 관측은 로그의 양방향 대기와 같은 시간대에 나타났다. 두 워커가 상대 자원을 기다리면서 작업 진척이 멈춘 것으로 판단했다.
 
 ## 4. Workaround & Verification (조치 및 검증)
 
-동일 바이너리·자원 제한·작업 조건으로 `MULTI_THREAD_ENABLE`만 바꿔 비교한다.
+`MEMORY_LIMIT=512`, `CPU_MAX_OCCUPY=30`, 최대 60초와 동일 자원 상한을 적용하고 `MULTI_THREAD_ENABLE`만 바꿨다. 초기 `CPU_MAX_OCCUPY=100` 두 실행은 CPU 보호 종료가 먼저 발생해 비교 근거에서 제외했다.
 
 | 비교 항목 | Before | After |
 |---|---|---|
-| 예정 설정 | `true` | `false` |
-| PID, CPU/RSS 및 마지막 로그 | 미관측 | 미관측 |
-| 스레드 대기 관계 및 후속 작업 진행 | 미관측 | 미관측 |
+| 실행 설정 | `true` | `false` |
+| PID 및 관측 시간 | PID 18, 60초 | PID 18, 60초 |
+| 스레드 대기 관계 및 작업 진행 | 상호 `WAITING`/`BLOCKED`, 이후 워커 로그 정지 | 해당 락 경로가 실행되지 않았고 관측 종료까지 작업 부하 로그가 지속됨 |
 
-재현 및 회피 효과는 미검증이다.
+멀티스레드 모드를 끈 실행에서는 관측 범위 내 순환 대기가 나타나지 않았다. 장기적인 코드 개선은 공유 자원 획득 순서를 통일하는 방향이다. [전후 증거](../evidence/2026-12-12-b4-2.md#교착상태-관측)

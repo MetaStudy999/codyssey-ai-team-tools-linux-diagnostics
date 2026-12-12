@@ -1,27 +1,28 @@
-# [Bug] CPU Latency — Watchdog 보호 종료 관측 대기
+# [Bug] CPU Latency — 앱의 CPU 보호 종료와 PID 실측값 차이
 
 ## 1. Description (현상 설명)
 
-**NOT_VERIFIED.** 제공 바이너리의 ZIP 무결성을 확인했다. 앱은 실행하지 않아 대상 PID의 CPU 급등, 지연 및 종료 여부는 미관측이다. 4-1 실제 관제 근거와 CPU·메모리 상한 및 복구 수단이 확인된 전용 실행 환경이 필요하다. [시험 기록](../progress.md#mission-dev-20261212-01)
+2026-12-12 UTC, 자원 제한 격리 환경에서 `CPU_MAX_OCCUPY=80`으로 실행한 앱은 시작 21초 뒤 CPU 임계 위반 메시지를 남기고 종료했다. `CPU_MAX_OCCUPY=30`에서는 앱이 관측 상한인 60초까지 생존했다. 서비스 요청 지연은 측정하지 않았다. [격리 검증 기록](../evidence/2026-12-12-b4-2.md#cpu-관측)
 
 ## 2. Evidence & Logs (증거 자료)
 
-- `cpu.log`에서 대상 PID의 UTC 시각별 구간 CPU 사용률을 비교한다. `samples.log`의 `%CPU`는 프로세스 생존 기간 평균이며 구간값의 계산 기준과 다르다. 4-1 관제의 호스트 CPU는 별도로 표시한다.
-- `console.log`와 앱 로그에서 PID, 시각, Watchdog의 임계치 및 `SIGTERM` 등 종료 메시지를 찾아 종료 상태와 대조한다.
-- 실제 CPU 구간 수치와 Watchdog 로그는 미확보다. [재현 절차](../labs/06-cpu-spike-and-watchdog.md)
+- 고한도 실행의 `console.log`와 `app-logs/agent_app.log`에는 04:56:08.128 UTC의 `Current Load: 56.27%`와 04:56:08.229 UTC의 `CPU Threshold Violated!`가 기록됐다. 리슨 PID는 18이었고 종료 코드는 143이었다.
+- 같은 PID의 `pid-samples/cpu.log`에서 1초 구간 실제 CPU 최고값은 3.96%였다. 저한도 실행의 최고값은 4.95%였다. `samples.log`의 `ps` CPU 값은 프로세스 생존 기간 평균이다. [재현 절차](../labs/06-cpu-spike-and-watchdog.md)
+- 80% 설정의 가상 터미널 재시험에서 리슨 PID 19가 `CPU Threshold Violated! (52.93%)` 뒤 `WATCHDOG: INITIATING EMERGENCY ABORT (SIGTERM)`을 출력하고 30초에 종료했다. 이때도 실제 PID의 구간 CPU 최고값은 3.96%였다.
 
 ## 3. Root Cause Analysis (원인 분석)
 
-가설은 대상 프로세스의 CPU 부하가 한도를 넘어 Watchdog 보호 조치가 동작하는 것이다. 동일 실행의 구간 사용률과 앱 메시지 및 종료 상태가 확보되면 앱 보호 종료, 관측 시간 초과, 메모리 보호 종료 가능성을 판단한다.
+앱의 내부 `Current Load`가 높아지는 동안 CPU 임계 위반 메시지와 관측 상한 이전 종료가 연이어 관측됐다. 실제 프로세스 CPU에서 대응하는 급등이나 임계치 초과는 확인되지 않았다. 설정값 80%에 도달하기 전에 보호 종료했으므로 `CPU_MAX_OCCUPY`와 보호 임계값을 동일한 수치로 해석할 근거가 없다.
 
 ## 4. Workaround & Verification (조치 및 검증)
 
-`CPU_MAX_OCCUPY`만 변경하고 동일 바이너리, 메모리 설정, 스레드 설정 및 관측 시간을 유지한다.
+`CPU_MAX_OCCUPY`만 변경하고 동일 바이너리, `MEMORY_LIMIT=512`, `MULTI_THREAD_ENABLE=false` 및 최대 60초를 유지했다.
 
 | 비교 항목 | Before | After |
 |---|---|---|
-| CPU_MAX_OCCUPY 설정값 | 미기록 | 미기록 |
-| PID, UTC 시각, 급등 구간 및 구간 CPU 사용률 | 미관측 | 미관측 |
-| Watchdog 로그, 종료 여부 및 생존 시간 | 미관측 | 미관측 |
+| `CPU_MAX_OCCUPY` | 30% | 80% |
+| 앱 보고 최고 부하 | 30.00%, 이후 냉각 시작 로그 | 56.27%, 뒤이어 임계 위반 로그 |
+| 실제 PID 18의 1초 구간 CPU 최고값 | 4.95% | 3.96% |
+| 관측 결과 | 60초 이상 생존. 시험기 종료 요청 후 코드 143 | 21초에 앱 종료, 코드 143 |
 
-한도 변경 후 종료 여부 및 생존 시간은 미검증이다.
+종료 여부와 생존 시간 변화는 확인했다. 실제 PID의 CPU 과점유와 그에 따른 지연은 평가 미충족으로 남는다. [전후 증거](../evidence/2026-12-12-b4-2.md#cpu-관측)

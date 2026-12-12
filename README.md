@@ -47,7 +47,7 @@ Linux 격리 환경, 제공 바이너리, 미션 4-1 monitor.sh, ps/top/htop/pst
 MemoryGuard/Watchdog 종료와 PID가 유지되는 교착상태를 구분한다. 프로세스별 자원 수치·시간·마지막 로그를 대조하고 조치 전후 생존 시간 및 상태를 비교한다.
 
 ## 10. 프로젝트 구조
-[제공 ZIP](agent-app-leak.zip) · [보관 교안](backup/docs/) · [미션](docs/mission.md) · [평가](docs/evaluation/criteria.md) · [사전 점검 및 증거 수집 도구](scripts/diagnostics.sh). [선행 4-1](https://github.com/MetaStudy999/codyssey-ai-team-tools-linux-monitor)의 `monitor.sh`는 실제 검증 근거를 확보한 뒤 사용한다.
+[제공 ZIP](agent-app-leak.zip) · [보관 교안](backup/docs/) · [미션](docs/mission.md) · [평가](docs/evaluation/criteria.md) · [사전 점검 및 증거 수집 도구](scripts/diagnostics.sh) · [4-1 인계를 반영한 실제 앱 시험](docs/evidence/2026-12-12-b4-2.md).
 
 ## 11. 개발환경
 제공 바이너리를 실행할 수 있는 Linux, 일반 사용자, 격리 컨테이너/VM 권장. AGENT_PORT=15034, MEMORY_LIMIT=50~512MB, CPU_MAX_OCCUPY=10~100%, MULTI_THREAD_ENABLE=true/false. 미션 4-1과 키 경로·파일명을 혼용하지 않는다.
@@ -170,12 +170,12 @@ bash scripts/diagnostics.sh collect "$PID" "$RUN_DIR/pid-samples" 30 1
 - 10.4 실제 장애 해결의 한계 및 개선 방향
 
 ## 14. 실행 화면 및 시연
-[OOM](docs/reports/oom.md) · [CPU](docs/reports/cpu.md) · [Deadlock](docs/reports/deadlock.md) 보고서 3건을 작성했다. 실제 장애 관측과 조치 전후 비교 상태는 `NOT_VERIFIED`다.
+[OOM](docs/reports/oom.md) · [CPU](docs/reports/cpu.md) · [Deadlock](docs/reports/deadlock.md) 보고서에 격리 환경의 실제 관측값을 반영했다. 메모리 보호 종료와 교착상태는 조치 전후를 확인했다. CPU 시험은 Watchdog 종료와 설정 전후 차이를 확인했으며 실제 PID의 CPU 급등은 관측되지 않았다.
 
 ## 15. 기능 시험 및 검증
 OOM 최소 2회 실행 및 MEMORY_LIMIT 비교, CPU 사용률 급증 및 Watchdog 로그/CPU_MAX_OCCUPY 비교, Deadlock PID·스레드 정체·WAITING/BLOCKED 로그/MULTI_THREAD_ENABLE 비교. 정상/실패 및 자원 회수까지 검증할 계획이다.
 
-[요구사항·시험 추적표](docs/evaluation/traceability.md) · [사전 점검·증거 수집 시험 기록](docs/progress.md#mission-dev-20261212-01). 제공 앱과 사용자 환경은 `NOT_VERIFIED`다.
+[요구사항·시험 추적표](docs/evaluation/traceability.md) · [사전 점검 시험 기록](docs/progress.md#mission-dev-20261212-01) · [제공 앱 실행 명령 및 증거](docs/evidence/2026-12-12-b4-2.md). x86_64 Linux 격리 환경의 시험 결과이며, 사용자 VM·학습자 직접 수행은 `NOT_VERIFIED`다.
 
 ## 16. 평가 준비
 [공식 평가 원문](docs/evaluation/criteria.md) · [요구사항 및 평가 추적표](docs/evaluation/traceability.md) · [미션 요구사항](docs/mission.md)

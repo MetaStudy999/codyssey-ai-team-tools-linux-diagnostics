@@ -10,9 +10,9 @@
 | 03 평가 대응 사전 설계 | DONE | 답변·근거·재현·심화 초안 20개, 시험 미실시 |
 | 04 학습 목차 검토 및 연결 | DONE | 현행 10장과 평가 ID 연결 |
 | 05 장별 따라하기 교안 | COMPLETE | 현행 10장 중 제1~10장 작성 완료 (10/10); 기존 자료 유지 |
-| 06 장별 실습 및 개발 | IN_PROGRESS | 실습 문서 10/10, 사전 점검·PID 관측 도구, 보고서 3건 작성 |
-| 07 실제 검증 및 근거 확보 | BLOCKED | 제공 ZIP 검사와 도구 시험 완료. 실제 앱 부트·장애 3종·복구는 NOT_VERIFIED |
-| 08 평가 대응 자료 최종 완성 | IN_PROGRESS | DRAFTED 20/20, E07 보고서 형식 확인. 실제 장애 근거 및 학습자 시연 0/20 |
+| 06 장별 실습 및 개발 | IN_PROGRESS | 실습 문서 10/10, 기존 사전 점검·PID 관측 도구, 격리 앱 시험기와 실측 보고서 3건 |
+| 07 실제 검증 및 근거 확보 | IN_PROGRESS | 격리 기능 판정 14 PASS / 1 FAIL. 필수 요구 4/6 검증, 실제 PID CPU 급등 미관측 |
+| 08 평가 대응 자료 최종 완성 | IN_PROGRESS | 기능·증거·형식 7/20 검증. 학습자 직접 수행 및 설명 0/20 |
 | 09 발표 및 포트폴리오 제작 | TODO | 미작성 |
 | 10 독립 모의 평가 및 최종 인수 | TODO | 사용자 수행 미실시 |
 
@@ -141,3 +141,52 @@ Linux `7.2.12-orbstack-00394-gbecdd6130068` x86_64, Bash 5.2.21, procps-ng 4.0.4
 
 - 구현 및 시험 기록 커밋 `9efd44a6f8a8fc688945423becbc35a89d1f037b`, 브랜치 `codex/b4-2-mission-dev-20261212-01`.
 - `git diff --cached --check` 종료 0. B4-2 교안·실습 각 10개와 공식 평가 질문 20개 유지 확인. 공식 미션·평가 원문, 백업 및 제공 ZIP은 기준 커밋과 동일하다.
+
+## MISSION-NEXT-20261212-02
+
+2026-12-12 KST. 기존 브랜치 `codex/b4-2-mission-dev-20261212-01`의 시작 HEAD와 원격이 `e1bdb92fd85ccfe883e9251a593b52d0a71f71e0`으로 일치했다. 시작 작업 트리는 깨끗했다. 4-1 인계 커밋 `1c081fcd9e218fbb426ce401055517f1f04d9583`에서 실제 x86 앱 부트·PID·TCP 15034 리슨과 `bin/monitor.sh` 기록을 확보했다. [제공 앱 시험 기록](evidence/2026-12-12-b4-2.md)
+
+### 단계 06 — 격리 재현 준비
+
+기존 `scripts/diagnostics.sh`를 그대로 사용했다. [실제 앱 시험기](../tests/diagnostics-live.sh)는 cgroup v2 CPU·메모리·프로세스 상한을 확인한 뒤 별도 파일시스템·PID·네트워크에서 제공 앱과 읽기 전용 4-1 `monitor.sh`를 실행한다. 4-1 시스템 지표, 앱 로그, B4-2 PID별 데이터를 분리 저장한다. 공식 미션·평가 원문, 10장 교안·실습, 백업과 제공 ZIP은 기준 커밋과 동일하다.
+
+### 단계 07 — 실제 기능·복구 시험
+
+| 명령 또는 검사 | 실제 결과 | 판정 |
+|---|---|---|
+| `systemd-run --user --wait --pipe --collect --quiet`에 CPU 100%, 768 MiB, 스왑 0, 48 태스크, 90초 상한을 적용하고 `bwrap --unshare-net --unshare-pid` 사용 | x86_64 Linux에서 제한값·전용 루프백 확인. 상세 인자와 작업별 실행 명령은 [격리 검증](evidence/2026-12-12-b4-2.md#실행-명령) | PASS (환경) |
+| `bash -n tests/diagnostics-live.sh`, `shellcheck tests/diagnostics-live.sh` | 구문과 정적 검사 종료 0 | PASS (도구) |
+| `tests/diagnostics-live.sh` 부트 10건 | 정상 및 하한 2건은 6/6 부트와 리슨. 오류 8건은 예상 원인과 종료 코드 1 | PASS 10/10 (T02) |
+| `oom-before`, `oom-after` | 128→256 MB에서 생존 17→32초. RSS 증가·MemoryGuard 종료, cgroup OOM 증가 0 | PASS (T03) |
+| `cpu-before`, `cpu-after`, `cpu-after-tty` | 30%에서는 60초까지 생존, 80%에서는 21초에 앱 종료. 가상 터미널 재시험에서 Watchdog SIGTERM 확인. 고한도 PID 구간 CPU 최고 3.96%, 실제 급등 미관측 | PASS 2 / FAIL 1 (T04의 세 판정) |
+| `deadlock-before-low`, `deadlock-after-low` | CPU 30%에서 `true`는 두 워커 순환 대기, PID 유지, 구간 CPU 50개 0.00%. `false`는 60초까지 작업 로그 진행 | PASS (T05) |
+| 결과의 `conditions.txt`, `listener.after`, `memory.before`, `memory.after` 대조 | 완전 수집 19건 모두 포트·앱 종료 확인, cgroup `oom_kill` 증가 0 | PASS (T06) |
+
+실제 기능 판정은 **PASS 14 / FAIL 1**이다. 환경·구문 검사와 복구 확인 19/19는 별도 집계했다. 최초 샌드박스 내부 Bubblewrap 접근은 네트워크 소켓 제한으로 실패했고, 승인된 임시 사용자 서비스에서 격리와 자원 상한을 확인했다. 첫 교착상태 조건은 CPU 보호 종료에 가려져 추가 자료로 남겼다. `deadlock-after-low` 수집 중 시험기를 수정해 종료 기록 처리 오류 1건이 발생했다. 최종 판정은 구문·정적 검사 후 완료한 `deadlock-after-low-rerun`을 사용했다. 영구 증거는 [2026-12-12-b4-2.md](evidence/2026-12-12-b4-2.md), 원본은 `/tmp/b4-2-next-20261212.DTPhpqwo/`에 있다.
+
+### 단계 08 — 평가 ID별 판정
+
+| 평가 ID | 판정과 증거 |
+|---|---|
+| B4-2-E01 | PASS. PID별 RSS 증가, MemoryGuard 로그, 종료 코드 137 확인 |
+| B4-2-E02 | PASS. 128→256 MB에서 생존 시간 17→32초 |
+| B4-2-E03 | FAIL. 앱 내부 부하 임계 위반과 Watchdog는 관측했지만 실제 PID 구간 CPU가 급등하지 않음 |
+| B4-2-E04 | PASS. 30%에서 60초 이상 생존, 80%에서 앱이 21초에 종료 |
+| B4-2-E05 | PASS. PID 18 생존, 약 50초간 0.00% CPU와 근사한 RSS 범위, 작업 로그 정체 및 futex 대기 |
+| B4-2-E06 | PASS. `true` 순환 대기, `false` 작업 로그 지속 |
+| B4-2-E07 | PASS. 세 보고서의 현상·증거·원인·조치 형식 확인 |
+| B4-2-E08 | PASS. 세 보고서에 PID·UTC 시각·핵심 앱 로그 연결 |
+| B4-2-E09 | NOT_VERIFIED. 4-1 시스템 지표와 B4-2 PID RSS 측정 근거 확보, 학습자 설명 미실시 |
+| B4-2-E10 | NOT_VERIFIED. 실제 PID CPU와 앱 내부 부하 및 시스템 지표 차이 확인, 학습자 설명 미실시 |
+| B4-2-E11 | NOT_VERIFIED. PID·자원·스레드·마지막 로그 순서의 증거 확보, 학습자 시연 미실시 |
+| B4-2-E12 | NOT_VERIFIED. MemoryGuard 및 커널 카운터 근거 확보, 학습자 설명 미실시 |
+| B4-2-E13 | NOT_VERIFIED. Watchdog 로그 확보, 실제 PID 과점유 및 학습자 설명 미검증 |
+| B4-2-E14 | NOT_VERIFIED. 자원 보유와 순환 대기 근거 확보, 학습자 설명 미실시 |
+| B4-2-E15 | NOT_VERIFIED. 실제 A↔B 보유·요청 로그 확보, 학습자 추적 설명 미실시 |
+| B4-2-E16 | NOT_VERIFIED. 실제 RSS 자료 확보, 조기 탐지 기준과 학습자 설명 미검증 |
+| B4-2-E17 | NOT_VERIFIED. 세 실행 자료 확보, 학습자 심각도 판단 미실시 |
+| B4-2-E18 | NOT_VERIFIED. CPU 보호가 교착상태보다 먼저 발생한 사례 확보, 동시 장애와 학습자 판단 미검증 |
+| B4-2-E19 | NOT_VERIFIED. 조치 및 원인 보고서 보완, 학습자 개선 설명 미실시 |
+| B4-2-E20 | NOT_VERIFIED. 격리 포트·PID 복구 완료 확인, 학습자 회고 및 설명 미실시 |
+
+필수 요구는 R02·R03·R05·R06 **4/6**을 검증했다. R04의 실제 PID CPU 급등이 남아 있으며 R01의 세 보고서 중 CPU 증거도 같은 항목의 영향을 받는다. 승인된 환경에서 관측 가능한 실제 과점유 조건 또는 제공 측의 재현 절차를 확보한 후 T04를 재시험하고, 결과를 CPU 보고서에 추가한다. x86_64 격리 시험 기준이며 ARM64와 학습자 환경·직접 수행은 미검증이다.
