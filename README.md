@@ -39,7 +39,7 @@
 Linux 격리 환경, 제공 바이너리, 미션 4-1 monitor.sh, ps/top/htop/pstree/kill 및 표준 도구. 바이너리 디컴파일·리버스 엔지니어링 금지.
 
 ## 08. 시스템 아키텍처
-**목표 설계(실제 구현 아님):**
+전체 장애 분석 흐름은 아래와 같다. 현재 구현은 사전 점검 및 실행 중인 PID의 관측을 지원한다.
 
 격리 Linux → agent-leak-app → 관제 스크립트·프로세스/스레드 도구·앱 로그 → 장애별 증거 수집 → 환경 변수 조정 → 동일 조건 재시험 → 기술 보고서 3건.
 
@@ -47,7 +47,7 @@ Linux 격리 환경, 제공 바이너리, 미션 4-1 monitor.sh, ps/top/htop/pst
 MemoryGuard/Watchdog 종료와 PID가 유지되는 교착상태를 구분한다. 프로세스별 자원 수치·시간·마지막 로그를 대조하고 조치 전후 생존 시간 및 상태를 비교한다.
 
 ## 10. 프로젝트 구조
-[제공 ZIP](agent-app-leak.zip), [보관 교안](backup/docs/), [미션](docs/mission.md), [평가](docs/evaluation/criteria.md). [선행 4-1](https://github.com/MetaStudy999/codyssey-ai-team-tools-linux-monitor)의 monitor.sh 보관본을 검토해 사용한다. 신규 리포트·증거·코드는 미작성.
+[제공 ZIP](agent-app-leak.zip) · [보관 교안](backup/docs/) · [미션](docs/mission.md) · [평가](docs/evaluation/criteria.md) · [사전 점검 및 증거 수집 도구](scripts/diagnostics.sh). [선행 4-1](https://github.com/MetaStudy999/codyssey-ai-team-tools-linux-monitor)의 `monitor.sh`는 실제 검증 근거를 확보한 뒤 사용한다.
 
 ## 11. 개발환경
 제공 바이너리를 실행할 수 있는 Linux, 일반 사용자, 격리 컨테이너/VM 권장. AGENT_PORT=15034, MEMORY_LIMIT=50~512MB, CPU_MAX_OCCUPY=10~100%, MULTI_THREAD_ENABLE=true/false. 미션 4-1과 키 경로·파일명을 혼용하지 않는다.
@@ -60,11 +60,23 @@ git clone https://github.com/MetaStudy999/codyssey-ai-team-tools-linux-diagnosti
 cd codyssey-ai-team-tools-linux-diagnostics
 ```
 
-[제공 ZIP](agent-app-leak.zip) 존재 확인 후 격리 환경에서 아키텍처·무결성·권한·환경 변수를 확인한다. 실제 장애 재현 명령은 검증된 실습에서 제공한다. 공유 호스트에서 부하 재현 금지.
+[환경 준비 실습](docs/labs/03-diagnostic-app-environment.md)에 따라 일반 계정에서 `APP`과 미션 환경 변수를 설정한다. `preflight`는 설정과 파일 형식을 확인하고 현재 네트워크의 TCP 15034 리슨 상태를 읽는다. 바인딩과 부트 성공은 별도 실측 항목이다.
+
+```bash
+bash scripts/diagnostics.sh preflight "$APP"
+```
+
+승인된 전용 환경의 CPU·메모리 상한과 중지·복구 절차, 4-1 실제 관제 근거가 갖춰지면 [메모리](docs/labs/05-memory-leak-and-guard.md), [CPU](docs/labs/06-cpu-spike-and-watchdog.md), [교착상태](docs/labs/07-deadlock-and-thread-wait.md) 실습에서 실행을 진행한다. 그 환경에서 동일 계정의 실제 앱 PID를 확인한 뒤 세션마다 새 폴더 이름을 사용한다.
+
+```bash
+bash scripts/diagnostics.sh collect "$PID" "$RUN_DIR/pid-samples" 30 1
+```
+
+`30 1`은 최대 30개를 1초 간격으로 수집한다는 뜻이다. 첫 수집은 즉시 이뤄지고 대상이 바뀌거나 사라지면 관측을 멈춘다. 출력에는 환경·PID·시작 시점을 담은 `conditions.txt`, RSS(KiB)와 `ps` 생존 기간 평균 CPU의 `samples.log`, `ps -L`의 `threads.log`, 한 코어를 100%로 계산한 구간 CPU의 `cpu.log`가 있다. 구간의 첫 값 `NA`는 비교할 이전 표본이 없음을 뜻한다. `collector_status`는 수집기 상태를 설명한다. 앱의 `console.log`, 앱 로그, 설정값, 바이너리 지문, 종료 코드 및 근거는 실습에서 별도로 기록해 같은 실행 폴더에 보존한다. 4-1 호스트 지표와 비교할 때에는 대상 PID와 UTC 시각을 함께 기록한다.
 
 ## 13. 장별 따라하기
 
-공식 미션 및 평가항목을 근거로 새롭게 구성한 10장 학습 목차이다. 과거 자료는 [원본 백업](backup/)에서 참고하며 신규 교안·실습은 아직 작성하지 않았다. 공식 평가 질문 원문은 별도 평가 문서에 유지한다.
+공식 미션 및 평가항목을 근거로 구성한 10장 학습 목차다. 과거 자료는 [원본 백업](backup/)에서 참고한다. 공식 평가 질문 원문은 별도 평가 문서에서 확인할 수 있다.
 
 ### 제1장. 미션 이해와 운영체제 장애 원리
 
@@ -158,12 +170,12 @@ cd codyssey-ai-team-tools-linux-diagnostics
 - 10.4 실제 장애 해결의 한계 및 개선 방향
 
 ## 14. 실행 화면 및 시연
-예정: 각 장애 전후 PID·CPU·MEM·앱 로그를 나란히 제시하고 3개 리포트를 시연한다. 실제 캡처·리포트 미작성.
+[OOM](docs/reports/oom.md) · [CPU](docs/reports/cpu.md) · [Deadlock](docs/reports/deadlock.md) 보고서 3건을 작성했다. 실제 장애 관측과 조치 전후 비교 상태는 `NOT_VERIFIED`다.
 
 ## 15. 기능 시험 및 검증
 OOM 최소 2회 실행 및 MEMORY_LIMIT 비교, CPU 사용률 급증 및 Watchdog 로그/CPU_MAX_OCCUPY 비교, Deadlock PID·스레드 정체·WAITING/BLOCKED 로그/MULTI_THREAD_ENABLE 비교. 정상/실패 및 자원 회수까지 검증할 계획이다.
 
-[요구사항·시험 추적표](docs/evaluation/traceability.md). 시험 계획과 실제 결과를 구분한다. 현재 실행 증거는 미확인 상태이며 수치·PASS를 임의로 기입하지 않는다.
+[요구사항·시험 추적표](docs/evaluation/traceability.md) · [사전 점검·증거 수집 시험 기록](docs/progress.md#mission-dev-20261212-01). 제공 앱과 사용자 환경은 `NOT_VERIFIED`다.
 
 ## 16. 평가 준비
 [공식 평가 원문](docs/evaluation/criteria.md) · [요구사항 및 평가 추적표](docs/evaluation/traceability.md) · [미션 요구사항](docs/mission.md)
