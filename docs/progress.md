@@ -136,3 +136,8 @@ Linux `7.2.12-orbstack-00394-gbecdd6130068` x86_64, Bash 5.2.21, procps-ng 4.0.4
 | B4-2-E18 | [복합 장애 대응 초안](evaluation/answers.md#b4-2-e18). 실제 장애 근거와 판단 과정 미검증 |
 | B4-2-E19 | [코드 개선 답변 초안](evaluation/answers.md#b4-2-e19). 실측 기반 검토 및 학습자 설명 미검증 |
 | B4-2-E20 | [재수행 답변 초안](evaluation/answers.md#b4-2-e20). 10.1 모의 회귀 통과. 실제 복구·학습자 회고 미검증 |
+
+### Git 기록
+
+- 구현 및 시험 기록 커밋 `9efd44a6f8a8fc688945423becbc35a89d1f037b`, 브랜치 `codex/b4-2-mission-dev-20261212-01`.
+- `git diff --cached --check` 종료 0. B4-2 교안·실습 각 10개와 공식 평가 질문 20개 유지 확인. 공식 미션·평가 원문, 백업 및 제공 ZIP은 기준 커밋과 동일하다.
