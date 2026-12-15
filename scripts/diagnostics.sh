@@ -95,9 +95,11 @@ collect() {
 
   umask 077
   mkdir -- "$out" || return 1
-  printf 'pid=%s\nprocess_start_ticks=%s\nclock_ticks_per_second=%s\nsample_limit=%s\ninterval_seconds=%s\nsystem=%s\n' \
+  printf 'pid=%s\nprocess_start_ticks=%s\nclock_ticks_per_second=%s\nsample_limit=%s\ninterval_seconds=%s\nclock_log_version=1\nsystem=%s\n' \
     "$pid" "$start" "$ticks_per_second" "$count" "$interval" "$system" > "$out/conditions.txt" || return 1
   printf 'time_utc\tpid\tcpu_percent_interval\n' > "$out/cpu.log" || return 1
+  # 벽시계가 보정되어도 실제 경과 시간을 검증할 수 있도록 별도 파일에 보존한다.
+  printf 'time_utc\tpid\tuptime_seconds\n' > "$out/clock.log" || return 1
 
   for (( items=0; items<count; items++ )); do
     time=$(date '+%FT%TZ') || return 1
@@ -124,6 +126,7 @@ collect() {
     printf '[%s] PID=%s\n%s\n' "$time" "$pid" "$sample" >> "$out/samples.log" || return 1
     printf '[%s] PID=%s\n%s\n' "$time" "$pid" "$threads" >> "$out/threads.log" || return 1
     printf '%s\t%s\t%s\n' "$time" "$pid" "$cpu" >> "$out/cpu.log" || return 1
+    printf '%s\t%s\t%s\n' "$time" "$pid" "$uptime" >> "$out/clock.log" || return 1
     previous_uptime=$uptime
     previous_ticks=$process_cpu_ticks
     if (( items + 1 < count )); then sleep "$interval" || return 1; fi

@@ -20,6 +20,10 @@ MEMORY_LIMIT 256 MB | ███████████████████�
 
 측정 대상/분모/구간이 다르다. Watchdog 종료는 관측됐지만 E03 실제 PID 급등은 BLOCKED(이전 실측 FAIL). [확인 근거](../evidence/2026-12-12-b4-2-cpu-closeout.md)
 
+## CPU의 구간 시계열 읽기
+
+완료된 수집 폴더를 대상으로 `python3 src/analysis/summarize.py "$CAPTURE_DIR" --format cpu-text`를 실행하면 PID 구간 CPU의 원래 수집 순서와 정확한 값, 관측 최고값 기준의 텍스트 막대가 나온다. 첫 표본은 NA이며 여러 코어를 쓰는 경우 100%를 초과할 수 있다. 막대 길이는 절대 임계치 기준이 아니라 해당 수집의 최고값 기준이다. 새 수집의 UTC 중복·역전은 표준 오류 경고로 표시한다. 이 명령은 제공 앱을 실행하거나 보존된 과거 로그를 복원하지 않는다. CPU 비교표의 값은 위 기존 실측만 사용한다. [데이터 계약](../design/data-flow.md).
+
 ## 교착상태 관측 관계
 
 ```mermaid

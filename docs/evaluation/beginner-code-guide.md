@@ -24,7 +24,7 @@ flowchart TD
   D --> F[proc CPU 시간 차분 계산]
   E --> G[원본 로그]
   F --> G
-  G --> H[read_capture 두 로그 대조]
+  G --> H[read_capture 수집 로그 대조]
   H --> I[summarize 통계 또는 CSV 출력]
 ```
 
@@ -44,7 +44,7 @@ grep은 문자열 검색, -n은 줄 번호, -E는 정규표현식이다. 파일�
 | preflight | 실행 파일·일반 계정·환경변수·시험 포트 조건을 미리 점검 |
 | read_process_stat | PID의 시작 틱과 CPU 누적 틱 읽기, PID 재사용 방지 |
 | collect | 같은 사용자 PID에 대해 UTC·RSS·스레드·구간 CPU 기록 |
-| read_capture | PID·시간·표본 수가 일치하는 완성된 로그만 허용 |
+| read_capture | PID·UTC·표본 수를 대조하고 새 clock.log의 경과 시간도 확인 |
 | summarize | RSS와 CPU의 통계를 만들고 diagnosis는 NOT_DETERMINED |
 
 ## 4. 측정 명령과 단위 (E09~E11)
@@ -82,6 +82,8 @@ bash tests/diagnostics-safe.sh
 [이전 원격 시험](../evidence/2026-12-16-b4-2-github-actions.md)은 단위 9개와 안전 연동/경계 3개 성공을 기록했다. 사용자 실습은 별도이다. 실제 제공 앱 재실행은 [승인 조건](cpu-confirmation-request.md)과 기존 격리 절차가 확인될 때만 실시한다.
 
 ## 6. 자신의 말로 설명하기
+
+새 수집의 clock.log는 CPU를 계산할 때 사용한 실제 경과 시간을 남긴다. UTC는 시스템 시계 보정 때문에 뒤로 갈 수 있어 경고하고 그대로 보존하며, 실제 경과 시간이 역전되면 분석을 중단한다. [데이터 계약](../design/data-flow.md).
 
 - PID가 같으면 항상 같은 프로세스인가? 시작 틱이 필요한 이유를 설명한다.
 - RSS 146,108 KiB와 앱이 출력한 힙 150 MB를 바로 동일시할 수 있는가?

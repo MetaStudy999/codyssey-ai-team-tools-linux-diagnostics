@@ -15,8 +15,10 @@ target=$!
 "${diagnostics[@]}" collect "$target" "$work/capture" 2 1
 python3 "$repo/src/analysis/summarize.py" "$work/capture" > "$work/summary.json"
 python3 "$repo/src/analysis/summarize.py" "$work/capture" --format csv > "$work/samples.csv"
+python3 "$repo/src/analysis/summarize.py" "$work/capture" --format cpu-text > "$work/cpu.txt"
 python3 - "$work" "$target" <<'PY'
 import csv
+from decimal import Decimal
 import json
 from pathlib import Path
 import sys
@@ -31,7 +33,14 @@ assert result["diagnosis"] == "NOT_DETERMINED"
 assert rows[0]["cpu_interval_percent"] == "NA"
 assert float(rows[1]["cpu_interval_percent"]) >= 0
 assert int(rows[0]["rss_kib"]) >= 0
-print("PASS real benign PID capture, CSV and JSON summary")
+with (p / "capture" / "clock.log").open(newline="") as stream:
+    clock = list(csv.DictReader(stream, delimiter="\t"))
+assert len(clock) == 2
+assert [row["time_utc"] for row in clock] == [row["time_utc"] for row in rows]
+assert all(row["pid"] == str(sys.argv[2]) for row in clock)
+assert Decimal(clock[1]["uptime_seconds"]) > Decimal(clock[0]["uptime_seconds"])
+assert "NA (not measured)" in (p / "cpu.txt").read_text()
+print("PASS real benign PID capture, clock, CSV, JSON and CPU text summary")
 PY
 status=0
 "${diagnostics[@]}" collect 0 "$work/invalid" > "$work/invalid.log" 2>&1 || status=$?
