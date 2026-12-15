@@ -1,0 +1,29 @@
+name: B4-2 safe checks
+# Only the approved development branch and relevant files may trigger safe tests.
+# Do not run the supplied diagnostic app or deploy anything.
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - 'codex/b4-2-mission-dev-20261212-01'
+    paths:
+      - '.github/workflows/safe-checks.yml'
+      - 'scripts/**'
+      - 'src/**'
+      - 'tests/**'
+permissions:
+  contents: read
+jobs:
+  safe-checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Bash syntax checks
+        run: bash -n scripts/diagnostics.sh && bash -n tests/diagnostics-safe.sh && bash -n tests/diagnostics-smoke.sh && bash -n tests/diagnostics-live.sh
+      - name: Analysis unit tests
+        run: python3 -m unittest discover -s tests/unit -v
+      - name: Safe collector integration
+        run: bash tests/diagnostics-safe.sh
