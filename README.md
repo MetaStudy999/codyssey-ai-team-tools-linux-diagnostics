@@ -189,7 +189,7 @@ python3 -m unittest discover -s tests/unit -v
 bash tests/diagnostics-safe.sh
 ```
 
-[수동 CI](.github/workflows/safe-checks.yml) · [개선 시험 증거](docs/evidence/2026-12-16-b4-2-improvements.md). CI는 아직 실행하지 않았다.
+[안전 CI](.github/workflows/safe-checks.yml) · [개선 시험 증거](docs/evidence/2026-12-16-b4-2-improvements.md). 기본 브랜치 병합 없이 지정 개발 브랜치의 코드·시험·CI 변경만 자동 검증한다. 실제 실행 결과는 [진행 기록](docs/progress.md#kp-ci-20261216)을 참조한다.
 
 [요구사항·시험 추적표](docs/evaluation/traceability.md) · [사전 점검 시험 기록](docs/progress.md#mission-dev-20261212-01) · [제공 앱 실행 명령 및 증거](docs/evidence/2026-12-12-b4-2.md). x86_64 Linux 격리 환경의 시험 결과이며, 사용자 VM·학습자 직접 수행은 `NOT_VERIFIED`다.
 
