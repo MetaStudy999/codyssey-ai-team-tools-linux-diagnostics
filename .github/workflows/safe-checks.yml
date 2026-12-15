@@ -1,16 +1,22 @@
 name: B4-2 safe checks
-# Only the approved development branch and relevant files may trigger safe tests.
+# Only approved branches and relevant code/test/document changes trigger safe checks.
 # Do not run the supplied diagnostic app or deploy anything.
 on:
   workflow_dispatch:
   push:
     branches:
       - 'codex/b4-2-mission-dev-20261212-01'
+      - 'codex/b4-2-integrity-20261216'
+      - 'main'
     paths:
       - '.github/workflows/safe-checks.yml'
       - 'scripts/**'
       - 'src/**'
       - 'tests/**'
+      - 'docs/**'
+      - 'harness/**'
+      - 'README.md'
+      - 'AGENTS.md'
 permissions:
   contents: read
 jobs:
@@ -27,3 +33,7 @@ jobs:
         run: python3 -m unittest discover -s tests/unit -v
       - name: Safe collector integration
         run: bash tests/diagnostics-safe.sh
+      - name: Evidence integrity
+        run: sha256sum -c docs/evidence/SHA256SUMS
+      - name: Markdown and Mermaid structure
+        run: python3 scripts/check_docs.py
