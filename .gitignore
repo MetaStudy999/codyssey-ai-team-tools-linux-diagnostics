@@ -1,0 +1,7 @@
+# Local-only output; evidence explicitly reviewed under docs/evidence/ is not ignored.
+run-results/
+__pycache__/
+*.py[cod]
+.venv/
+.env
+secret.key

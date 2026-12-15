@@ -48,7 +48,7 @@ flowchart LR
 | CPU | Watchdog SIGTERM과 수명 변화 확인. 실제 PID의 과점유는 미관측 |
 | 교착상태 | PID 생존, 스레드 순환 대기, 모드 변경 후 작업 로그 지속 |
 
-[실측 결과](../evidence/2026-12-12-b4-2.md) · [CPU 재시험](../evidence/2026-12-12-b4-2-cpu-retest.md)
+[발표용 조치 전후 비교](visual-evidence.md) · [실측 결과](../evidence/2026-12-12-b4-2.md) · [CPU 재시험](../evidence/2026-12-12-b4-2-cpu-retest.md)
 
 ---
 
@@ -62,6 +62,7 @@ flowchart LR
 
 - 기존 격리 기능 판정은 14 PASS / 1 FAIL이었다. 복구 19/19는 별도 확인했다.
 - CPU 재시험에서도 `T04/R04/E03`의 실제 과점유 증거를 확보하지 못했다. 기술 검증 기준은 필수 4/6, 평가 7/20이다.
+- 2026-12-16 새 후처리의 안전 시험 결과는 [개선 검증 기록](../evidence/2026-12-16-b4-2-improvements.md)에서 별도 확인한다. 실제 장애 점수에 합산하지 않는다.
 - 학습자 직접 설명·시연과 공식 평가는 미실시다. [추적표](../evaluation/traceability.md) · [재시험 결과](../evidence/2026-12-12-b4-2-cpu-retest.md#관측-결과)
 
 ---

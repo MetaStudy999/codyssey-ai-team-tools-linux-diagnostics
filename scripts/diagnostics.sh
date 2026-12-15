@@ -3,6 +3,7 @@
 set -u -o pipefail
 export LC_ALL=C TZ=UTC
 
+# 사용법: 명령 및 인자 오류는 종료 코드 2로 구분한다.
 usage() {
   printf '%s\n' 'Usage: bash scripts/diagnostics.sh preflight APP' \
     '       bash scripts/diagnostics.sh collect PID NEW_DIR [SAMPLE_COUNT [INTERVAL_SECONDS]]' >&2
@@ -14,10 +15,12 @@ fail() {
   return 1
 }
 
+# 설정값 경계 검사: 10진 정수 범위만 허용한다.
 in_range() {
   [[ $1 =~ ^\+?0*([0-9]{1,3})$ ]] && (( 10#${BASH_REMATCH[1]} >= $2 && 10#${BASH_REMATCH[1]} <= $3 ))
 }
 
+# 실행 전 점검: 앱을 시작하거나 포트를 점유하지 않고 읽기만 수행한다.
 preflight() {
   local app=$1 home=${AGENT_HOME:-} upload=${AGENT_UPLOAD_DIR:-} keys=${AGENT_KEY_PATH:-}
   local logs=${AGENT_LOG_DIR:-} threads=${MULTI_THREAD_ENABLE:-} format architecture port listeners
@@ -63,6 +66,7 @@ preflight() {
     'NOT_VERIFIED: application boot and bind'
 }
 
+# 동일 사용자 PID의 시작 시각과 CPU 누적 틱을 읽는다. PID 재사용 구분에도 사용한다.
 read_process_stat() {
   local pid=$1 line
   local -a fields
@@ -76,6 +80,7 @@ read_process_stat() {
   process_cpu_ticks=$(( fields[11] + fields[12] ))
 }
 
+# 동일 프로세스 관측: 원본 ps·스레드·구간 CPU 로그를 새 디렉터리에 보존한다.
 collect() {
   local pid=$1 out=$2 count=${3:-10} interval=${4:-1}
   local process_start process_cpu_ticks start ticks_per_second system

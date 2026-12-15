@@ -2,7 +2,7 @@
 
 컴퓨터가 갑자기 느려지거나 멈췄을 때 원인 찾아 고치기 — 메모리 누수, CPU 과점유, 교착상태를 관측하고 증거 기반 장애 보고서를 작성한다.
 
-> 현재 상태: 문서 표준화 완료 / 실제 구현·실행·평가 답변은 아래 진행 현황 참조. 목표 설계와 실측 성과를 구분한다.
+> 현재 상태: 기존 필수 요구 기술 검증 4/6, 평가 기술·형식 검증 7/20. CPU 실제 PID 과점유는 BLOCKED(이전 실측 FAIL), 사용자 수행 및 공식 평가는 미검증. 2026-12-16 안전 수집·후처리 개선 결과는 아래 링크에서 확인한다.
 
 **대상별 바로가기:** [AI 평가·전문가](docs/evaluation/EVALUATION_GUIDE.md) · [입문자](#13-장별-따라하기) · [개발자](#12-빠른-시작) · [발표·포트폴리오](#19-발표-및-포트폴리오) · [AI 운영 지침](AGENTS.md)
 
@@ -28,7 +28,7 @@
 메모리 구조와 누수, 특정 프로세스 CPU 과점유, 스레드 교착상태 및 네 가지 발생 조건을 설명하고 증거를 GitHub Issue 형태로 전달한다.
 
 ## 05. 구현 현황
-공식 미션·평가 원문 확보, 신규 10장 목차 적용 및 기존 1~2장 교안 보존. 현재 저장소 최상위에 agent-app-leak.zip이 존재한다(원격 파일 목록 확인, 압축·실행은 미검증). 미션 원문 내 과거 미등록 문구는 원문 보존을 위해 변경하지 않았다. 신규 진단 및 보고서 시험 미실시.
+공식 미션·평가 원문과 10장 교안·실습을 보존한다. 기존 x86_64 격리 시험에서 부트, 메모리 보호 종료, 교착상태, CPU Watchdog 종료를 확인했다. 실제 PID CPU 과점유는 미입증이며 제공 ZIP 위치를 변경하지 않았다. 새 읽기 전용 분석기는 기존 수집 파일을 CSV/JSON으로 변환한다. 이번 개선 중 제공 앱을 다시 실행하지 않았다. [개선 검증 기록](docs/evidence/2026-12-16-b4-2-improvements.md)
 
 [10단계 진행 현황](docs/progress.md)
 
@@ -47,7 +47,7 @@ Linux 격리 환경, 제공 바이너리, 미션 4-1 monitor.sh, ps/top/htop/pst
 MemoryGuard/Watchdog 종료와 PID가 유지되는 교착상태를 구분한다. 프로세스별 자원 수치·시간·마지막 로그를 대조하고 조치 전후 생존 시간 및 상태를 비교한다.
 
 ## 10. 프로젝트 구조
-[제공 ZIP](agent-app-leak.zip) · [보관 교안](backup/docs/) · [미션](docs/mission.md) · [평가](docs/evaluation/criteria.md) · [사전 점검 및 증거 수집 도구](scripts/diagnostics.sh) · [4-1 인계를 반영한 실제 앱 시험](docs/evidence/2026-12-12-b4-2.md).
+[시스템 설계](docs/design/architecture.md) · [함수별 책임](docs/design/function-map.md) · [데이터 계약](docs/design/data-flow.md) · [설정 기준](config/README.md) · [개선 계획](harness/plans/kp01-kp10.md) · [분석기](src/analysis/summarize.py) · [제공 ZIP](agent-app-leak.zip) · [보관 교안](backup/docs/) · [미션](docs/mission.md) · [평가](docs/evaluation/criteria.md) · [사전 점검 및 증거 수집 도구](scripts/diagnostics.sh) · [4-1 인계를 반영한 실제 앱 시험](docs/evidence/2026-12-12-b4-2.md).
 
 ## 11. 개발환경
 제공 바이너리를 실행할 수 있는 Linux, 일반 사용자, 격리 컨테이너/VM 권장. AGENT_PORT=15034, MEMORY_LIMIT=50~512MB, CPU_MAX_OCCUPY=10~100%, MULTI_THREAD_ENABLE=true/false. 미션 4-1과 키 경로·파일명을 혼용하지 않는다.
@@ -74,6 +74,15 @@ bash scripts/diagnostics.sh collect "$PID" "$RUN_DIR/pid-samples" 30 1
 
 `30 1`은 최대 30개를 1초 간격으로 수집한다는 뜻이다. 첫 수집은 즉시 이뤄지고 대상이 바뀌거나 사라지면 관측을 멈춘다. 출력에는 환경·PID·시작 시점을 담은 `conditions.txt`, RSS(KiB)와 `ps` 생존 기간 평균 CPU의 `samples.log`, `ps -L`의 `threads.log`, 한 코어를 100%로 계산한 구간 CPU의 `cpu.log`가 있다. 구간의 첫 값 `NA`는 비교할 이전 표본이 없음을 뜻한다. `collector_status`는 수집기 상태를 설명한다. 앱의 `console.log`, 앱 로그, 설정값, 바이너리 지문, 종료 코드 및 근거는 실습에서 별도로 기록해 같은 실행 폴더에 보존한다. 4-1 호스트 지표와 비교할 때에는 대상 PID와 UTC 시각을 함께 기록한다.
 
+수집이 끝난 후 원본을 변경하지 않고 측정 요약 및 표를 확인한다(Python 3 필요).
+
+```bash
+python3 src/analysis/summarize.py "$RUN_DIR/pid-samples"
+python3 src/analysis/summarize.py "$RUN_DIR/pid-samples" --format csv
+```
+
+[데이터 항목 및 해석 한계](docs/design/data-flow.md). 앱 부하 자체를 진단한 결과로 사용하지 않는다.
+
 ## 13. 장별 따라하기
 
 공식 미션 및 평가항목을 근거로 구성한 10장 학습 목차다. 과거 자료는 [원본 백업](backup/)에서 참고한다. 공식 평가 질문 원문은 별도 평가 문서에서 확인할 수 있다.
@@ -97,7 +106,7 @@ bash scripts/diagnostics.sh collect "$PID" "$RUN_DIR/pid-samples" 30 1
 
 ### 제3장. 장애 재현 앱 실행 환경 구축
 
-[제3장 따라하기 교안](docs/chapters/03-diagnostic-app-environment.md) · [제3장 실습](docs/labs/03-diagnostic-app-environment.md) — 문서 작성 완료, 실제 실습 미검증.
+[제3장 따라하기 교안](docs/chapters/03-diagnostic-app-environment.md) · [제3장 실습](docs/labs/03-diagnostic-app-environment.md) — 문서 완료, 기존 x86_64 부트·오류 시험 PASS, 사용자 실습 미검증.
 
 - 3.1 일반 사용자와 AGENT_HOME/PORT/UPLOAD_DIR/KEY_PATH/LOG_DIR
 - 3.2 secret.key와 디렉터리 권한 및 15034 바인딩
@@ -106,7 +115,7 @@ bash scripts/diagnostics.sh collect "$PID" "$RUN_DIR/pid-samples" 30 1
 
 ### 제4장. 관제 도구 및 증거 수집
 
-[제4장 따라하기 교안](docs/chapters/04-monitoring-and-evidence.md) · [제4장 실습](docs/labs/04-monitoring-and-evidence.md) — 문서 완료, 실제 환경 미검증.
+[제4장 따라하기 교안](docs/chapters/04-monitoring-and-evidence.md) · [제4장 실습](docs/labs/04-monitoring-and-evidence.md) — 문서 완료, 기존 격리 관측 근거 확보, 사용자 환경 미검증.
 
 - 4.1 monitor.sh와 프로세스별 CPU·물리 메모리 측정
 - 4.2 ps/top/htop/pstree 및 스레드 도구 옵션
@@ -115,7 +124,7 @@ bash scripts/diagnostics.sh collect "$PID" "$RUN_DIR/pid-samples" 30 1
 
 ### 제5장. 메모리 누수와 보호 종료 분석
 
-[제5장 따라하기 교안](docs/chapters/05-memory-leak-and-guard.md) · [제5장 실습](docs/labs/05-memory-leak-and-guard.md) — 문서 완료, 실제 환경 미검증.
+[제5장 따라하기 교안](docs/chapters/05-memory-leak-and-guard.md) · [제5장 실습](docs/labs/05-memory-leak-and-guard.md) — 문서 완료, 기존 메모리 조치 전후 PASS, 사용자 환경 미검증.
 
 - 5.1 힙·물리 메모리·누수 증가 패턴
 - 5.2 MemoryGuard 임계치 초과 및 SELF-TERMINATED 증거
@@ -125,7 +134,7 @@ bash scripts/diagnostics.sh collect "$PID" "$RUN_DIR/pid-samples" 30 1
 
 ### 제6장. CPU 과점유와 Watchdog 분석
 
-[제6장 따라하기 교안](docs/chapters/06-cpu-spike-and-watchdog.md) · [제6장 실습](docs/labs/06-cpu-spike-and-watchdog.md) — 문서 완료, 실제 환경 미검증.
+[제6장 따라하기 교안](docs/chapters/06-cpu-spike-and-watchdog.md) · [제6장 실습](docs/labs/06-cpu-spike-and-watchdog.md) — Watchdog 종료·전후 비교 PASS, 실제 PID 과점유 BLOCKED, 사용자 환경 미검증.
 
 - 6.1 전체 CPU 부하와 특정 프로세스 사용률의 차이
 - 6.2 CPU 급상승 구간과 보호 종료 로그 수집
@@ -134,7 +143,7 @@ bash scripts/diagnostics.sh collect "$PID" "$RUN_DIR/pid-samples" 30 1
 
 ### 제7장. 교착상태와 스레드 대기 분석
 
-[제7장 따라하기 교안](docs/chapters/07-deadlock-and-thread-wait.md) · [제7장 실습](docs/labs/07-deadlock-and-thread-wait.md) — 실제 제공 앱 미검증, 사용자 환경 미검증.
+[제7장 따라하기 교안](docs/chapters/07-deadlock-and-thread-wait.md) · [제7장 실습](docs/labs/07-deadlock-and-thread-wait.md) — 기존 x86_64 교착상태 조치 전후 PASS, 사용자 환경 미검증.
 
 - 7.1 식사하는 철학자 문제와 교착상태 4대 조건
 - 7.2 PID 유지·CPU/MEM 정체·마지막 WAITING/BLOCKED 로그
@@ -144,7 +153,7 @@ bash scripts/diagnostics.sh collect "$PID" "$RUN_DIR/pid-samples" 30 1
 
 ### 제8장. 장애 분석 리포트 3건 작성
 
-[제8장 따라하기 교안](docs/chapters/08-three-incident-reports.md) · [제8장 실습](docs/labs/08-three-incident-reports.md) — 보고서 초안 3건 작성 · 실제 증거 미검증, 사용자 환경 미검증.
+[제8장 따라하기 교안](docs/chapters/08-three-incident-reports.md) · [제8장 실습](docs/labs/08-three-incident-reports.md) — 보고서 3건 및 형식·증거 연결 완료, CPU 실제 과점유 증거 미충족, 사용자 수행 미검증.
 
 - 8.1 GitHub Issue 형태의 Description/Evidence/Root Cause/Workaround
 - 8.2 OOM·CPU·Deadlock별 필수 증거 및 Before & After 표
@@ -162,7 +171,7 @@ bash scripts/diagnostics.sh collect "$PID" "$RUN_DIR/pid-samples" 30 1
 
 ### 제10장. 통합 검증과 실습 환경 복구
 
-[제10장 따라하기 교안](docs/chapters/10-integration-and-environment-recovery.md) · [제10장 실습](docs/labs/10-integration-and-environment-recovery.md) — 증거 파일 구조 시험 4/4 PASS, 실제 장애 및 환경 미검증.
+[제10장 따라하기 교안](docs/chapters/10-integration-and-environment-recovery.md) · [제10장 실습](docs/labs/10-integration-and-environment-recovery.md) — 증거 파일 구조 시험 4/4 PASS, 기존 격리 정리 19/19 PASS, CPU 필수 증거 및 사용자 환경 미검증.
 
 - 10.1 세 장애의 재현 조건·증거 누락 점검
 - 10.2 안전한 프로세스 종료·환경 변수 원상복구
@@ -173,7 +182,14 @@ bash scripts/diagnostics.sh collect "$PID" "$RUN_DIR/pid-samples" 30 1
 [OOM](docs/reports/oom.md) · [CPU](docs/reports/cpu.md) · [Deadlock](docs/reports/deadlock.md) 보고서에 격리 환경의 실제 관측값을 반영했다. 메모리 보호 종료와 교착상태는 조치 전후를 확인했다. CPU 시험은 Watchdog 종료와 설정 전후 차이를 확인했으며 실제 PID의 CPU 급등은 관측되지 않았다.
 
 ## 15. 기능 시험 및 검증
-OOM 최소 2회 실행 및 MEMORY_LIMIT 비교, CPU 사용률 급증 및 Watchdog 로그/CPU_MAX_OCCUPY 비교, Deadlock PID·스레드 정체·WAITING/BLOCKED 로그/MULTI_THREAD_ENABLE 비교. 정상/실패 및 자원 회수까지 검증할 계획이다.
+OOM 최소 2회 실행 및 MEMORY_LIMIT 비교, CPU 사용률 급증 및 Watchdog 로그/CPU_MAX_OCCUPY 비교, Deadlock PID·스레드 정체·WAITING/BLOCKED 로그/MULTI_THREAD_ENABLE 비교. 기존 격리 환경에서 정상·오류·자원 회수 증거를 확보했으며 CPU 실제 과점유는 미입증이다. 새 안전 시험은 제공 앱을 시작하지 않는다. 아래 명령은 일반 Linux 프로세스 및 인공 로그만 사용한다.
+
+```bash
+python3 -m unittest discover -s tests/unit -v
+bash tests/diagnostics-safe.sh
+```
+
+[수동 CI](.github/workflows/safe-checks.yml) · [개선 시험 증거](docs/evidence/2026-12-16-b4-2-improvements.md). CI는 아직 실행하지 않았다.
 
 [요구사항·시험 추적표](docs/evaluation/traceability.md) · [사전 점검 시험 기록](docs/progress.md#mission-dev-20261212-01) · [제공 앱 실행 명령 및 증거](docs/evidence/2026-12-12-b4-2.md). x86_64 Linux 격리 환경의 시험 결과이며, 사용자 VM·학습자 직접 수행은 `NOT_VERIFIED`다.
 
@@ -193,7 +209,7 @@ OOM 최소 2회 실행 및 MEMORY_LIMIT 비교, CPU 사용률 급증 및 Watchdo
 ## 19. 발표 및 포트폴리오
 장애 진단 및 문제 해결 역량: 세 가지 실제 장애의 증거와 조치 전후 비교, 판단 흐름, 개선 제안을 기록한다.
 
-[슬라이드](docs/presentation/slides.md) · [발표 대본](docs/presentation/script.md) · [핵심 시연](docs/presentation/demo.md) · [포트폴리오 요약](docs/presentation/portfolio.md) · [학습자 리허설 체크리스트](docs/evaluation/checklist.md). 발표와 리허설 직접 수행은 미실시다.
+[실측 비교 시각화](docs/presentation/visual-evidence.md) · [슬라이드](docs/presentation/slides.md) · [발표 대본](docs/presentation/script.md) · [핵심 시연](docs/presentation/demo.md) · [포트폴리오 요약](docs/presentation/portfolio.md) · [학습자 리허설 체크리스트](docs/evaluation/checklist.md). 발표와 리허설 직접 수행은 미실시다.
 
 ## 20. 개발 이력 및 참고 자료
 기존 교안과 공식 원문·평가를 보존했다. x86_64 격리 시험에서 메모리 보호 종료와 교착상태를 검증했다. CPU의 Watchdog 보호 종료는 확인했고 실제 PID 과점유 기준은 미충족이다. [최종 준비 기록](docs/progress.md#mission-final-prep-20261212-03)
