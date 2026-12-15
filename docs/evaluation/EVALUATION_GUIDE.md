@@ -250,3 +250,7 @@
 [answers](answers.md#b4-2-e20) · [explanations](explanations.md#b4-2-e20) · [evidence](evidence.md#b4-2-e20) · [reproduction](reproduction.md#b4-2-e20) · [expert-qa](expert-qa.md#b4-2-e20)
 
 **검증 상태** NOT_VERIFIED — 학습자 직접 설명·적용. 학습자 직접 설명·시연 및 공식 평가 미실시.
+
+## 최종 평가 준비 링크 (2026-12-16)
+
+[6개 요구 및 20문항 빠른 답변](final-readiness.md) · [입문자 코드 해설](beginner-code-guide.md) · [직접 모의 평가 기록지](rehearsal-record.md) · [발표 시연](../presentation/demo.md) · [CPU 확인 요청](cpu-confirmation-request.md). 실제 사용자 수행 및 공식 평가를 확인한 후에만 준비 상태를 갱신한다.

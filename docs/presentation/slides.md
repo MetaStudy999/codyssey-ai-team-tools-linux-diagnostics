@@ -15,7 +15,7 @@
 ## 2. 기술 선택
 
 - Bash와 Linux 표준 도구로 기존 실행 파일을 관측한다. `ps`는 RSS와 스레드 상태를, `/proc`은 PID별 구간 CPU를, `top -H`는 짧은 구간의 스레드별 CPU를 제공한다.
-- `systemd-run`으로 cgroup 자원 상한을 적용하고 Bubblewrap으로 파일시스템·PID·네트워크를 격리한다.
+- `systemd-run`으로 자원 제어 그룹(cgroup)의 상한을 적용하고 Bubblewrap으로 파일시스템, PID 공간, 네트워크를 격리한다.
 - 4-1 `monitor.sh`의 시스템 지표는 동일 실행의 보조 자료로 연결한다. [B4-2 수집기](../../scripts/diagnostics.sh) · [격리 시험기](../../tests/diagnostics-live.sh)
 
 ---
@@ -44,9 +44,9 @@ flowchart LR
 | 경로 | 실제 확인 |
 |---|---|
 | 시작 점검 | 일반 계정, 필수 설정, TCP 리슨, 오류 입력 종료 |
-| 메모리 | PID별 RSS 증가와 MemoryGuard 종료, 한도 변경 후 17→32초 |
-| CPU | Watchdog SIGTERM과 수명 변화 확인. 실제 PID의 과점유는 미관측 |
-| 교착상태 | PID 생존, 스레드 순환 대기, 모드 변경 후 작업 로그 지속 |
+| 메모리 | 128→256 MB, 생존 17→32초. 두 실행 모두 보호 종료 |
+| CPU | 30%는 60초까지 생존, 80%는 21초 종료. 실제 PID 급등 미입증 |
+| 교착상태 | PID 생존과 0.00% CPU 표본 50개, true에서 정체, false에서 작업 로그 지속 |
 
 [발표용 조치 전후 비교](visual-evidence.md) · [실측 결과](../evidence/2026-12-12-b4-2.md) · [CPU 재시험](../evidence/2026-12-12-b4-2-cpu-retest.md)
 
@@ -62,7 +62,7 @@ flowchart LR
 
 - 기존 격리 기능 판정은 14 PASS / 1 FAIL이었다. 복구 19/19는 별도 확인했다.
 - CPU 재시험에서도 `T04/R04/E03`의 실제 과점유 증거를 확보하지 못했다. 기술 검증 기준은 필수 4/6, 평가 7/20이다.
-- 2026-12-16 새 후처리의 안전 시험 결과는 [개선 검증 기록](../evidence/2026-12-16-b4-2-improvements.md)에서 별도 확인한다. 실제 장애 점수에 합산하지 않는다.
+- 별도 GitHub Actions 안전 검증 16/16 PASS. 제공 앱 장애 실측이나 공식 평가 점수로 합산하지 않는다. [원격 시험](../evidence/2026-12-16-b4-2-github-actions.md)
 - 학습자 직접 설명·시연과 공식 평가는 미실시다. [추적표](../evaluation/traceability.md) · [재시험 결과](../evidence/2026-12-12-b4-2-cpu-retest.md#관측-결과)
 
 ---
@@ -76,7 +76,7 @@ flowchart LR
 
 ## 8. 한계
 
-앱이 출력하는 `Current Load`의 계산식과 실제 과점유를 유도하는 공급자 절차는 확인되지 않았다. 표본 간격보다 짧은 버스트와 운영 환경의 서비스 지연은 별도 검증 대상이다. `R01`의 CPU 과점유 핵심 증거도 미충족으로 남아 있다. [CPU 보고서](../reports/cpu.md)
+80%·100% 재시험의 PID 1초 최고 CPU는 모두 4.95%였다. 앱 내부 `Current Load`의 계산식과 실제 급등을 유도하는 공식 절차는 확인되지 않았다. 표본 간격보다 짧은 버스트와 운영 환경의 서비스 지연은 별도 검증 대상이다. `R01`의 CPU 과점유 핵심 증거도 미충족으로 남아 있다. [CPU 보고서](../reports/cpu.md)
 
 ---
 
