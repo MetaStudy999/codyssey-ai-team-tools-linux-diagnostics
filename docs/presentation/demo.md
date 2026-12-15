@@ -31,3 +31,9 @@
 ## 직접 재현을 요청받았을 때
 
 독립된 전용 네트워크와 승인된 cgroup 상한을 확인한다. [기존 사례별 실행 명령](../evidence/2026-12-12-b4-2.md#실행-명령)이나 [CPU 실행 명령](../evidence/2026-12-12-b4-2-cpu-retest.md#실행-명령)에서 해당 사례 하나와 신규 출력 경로를 사용한다. 끝나면 `conditions.txt`의 `cleanup=PASS`, 비어 있는 `listener.after`, 기록된 종료 이유를 확인한다. 환경이나 시간이 확보되지 않으면 위 기록을 보여준다.
+
+## 안전 도구 시연 (선택, 제공 앱 미실행)
+
+시간이 남으면 일반 Linux 계정에서 `bash tests/diagnostics-safe.sh`를 실행하여 수집기와 CSV/JSON 분석의 연동을 볼 수 있다. [안전 CI 결과](../evidence/2026-12-16-b4-2-github-actions.md)의 일반 프로세스 시험과 같은 목적이며 제공 앱 장애 재현으로 발표하지 않는다. CPU 공식 조건이 미확보되어 해당 앱을 다시 시작하지 않는다. 터미널이 없으면 [발표용 비교표](visual-evidence.md)로 대체한다.
+
+마지막 30초에는 [6요구·20문항 현황](../evaluation/final-readiness.md)을 열어 CPU 및 직접 수행 미충족을 명확히 설명한다.

@@ -45,3 +45,7 @@
 ## 2026-12-16 분석·교육 연결 보강 (기존 공식 판정 유지)
 
 [함수 지도](../design/function-map.md) · [데이터 계약](../design/data-flow.md) · [안전 검증](../evidence/2026-12-16-b4-2-improvements.md) · [발표 시각화](../presentation/visual-evidence.md). 새 분석기는 E08~E11에서 데이터 단위와 로그 대조의 설명을 보조한다. 미측정 값을 보정하거나 E03 장애 실측 및 E09~E20 학습자 수행을 대체하지 않는다. 필수 4/6 및 평가 7/20 기술·형식 판정은 유지한다.
+
+## FP 최종 평가 준비 (2026-12-16)
+
+[요구사항·20문항 빠른 검토](final-readiness.md) · [입문자 코드 해설](beginner-code-guide.md) · [직접 모의 평가 기록지](rehearsal-record.md). 공식 판정은 기존 4/6 및 7/20 유지, CPU 실제 PID 과점유 BLOCKED, 사용자 직접 수행 및 공식 평가 미실시.

@@ -4,6 +4,8 @@
 
 > 현재 상태: 기존 필수 요구 기술 검증 4/6, 평가 기술·형식 검증 7/20. CPU 실제 PID 과점유는 BLOCKED(이전 실측 FAIL), 사용자 수행 및 공식 평가는 미검증. 2026-12-16 안전 수집·후처리 개선 결과는 아래 링크에서 확인한다.
 
+**최종 평가 준비:** [6요구·20문항 현황](docs/evaluation/final-readiness.md) · [장애 보고서 3건](docs/reports/README.md) · [입문자 코드 해설](docs/evaluation/beginner-code-guide.md) · [발표·시연](docs/presentation/slides.md) · [제출 확인](docs/submission/final-checklist.md)
+
 **대상별 바로가기:** [AI 평가·전문가](docs/evaluation/EVALUATION_GUIDE.md) · [입문자](#13-장별-따라하기) · [개발자](#12-빠른-시작) · [발표·포트폴리오](#19-발표-및-포트폴리오) · [AI 운영 지침](AGENTS.md)
 
 ## 01. 프로젝트 소개
