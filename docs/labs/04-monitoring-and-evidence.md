@@ -4,6 +4,34 @@
 
 [교안](../chapters/04-monitoring-and-evidence.md) · [평가 안내](../evaluation/EVALUATION_GUIDE.md)
 
+## 관제 간편 실행
+
+Ubuntu 일반 계정의 미션 저장소 루트에서 아래 명령을 복사해 실행한다. 필요 도구: Bash, Python 3, ps 등 기존 관제 도구. 사용자 실환경 실행은 별도 확인 대상이다.
+
+1. 먼저 장애를 일으키지 않는 안전한 연습을 한다(약 6초).
+
+```bash
+bash scripts/run-monitor.sh --practice
+```
+
+2. 실제 앱이 이미 격리 환경에서 실행 중이면 해당 앱을 볼 수 있는 같은 Linux 환경에서 다음을 실행한다.
+
+```bash
+bash scripts/run-monitor.sh
+```
+
+PID(프로세스 식별 번호)를 자동으로 찾는다. 여러 개면 출력된 선택 명령을 사용한다. 앱을 볼 수 없거나 실행 중이 아니면 자동으로 실행하지 않는다.
+
+3. 기존 자원 제한 및 격리 실행기를 통해 메모리 장애를 재현하면서 관제하려면 다음 명령을 실행한다. [제3장 사전 조건](03-diagnostic-app-environment.md)이 필요하며 실패 시 우회 실행하지 않는다.
+
+```bash
+bash scripts/run-monitor.sh --case oom-before
+```
+
+실제 장애 실습에서는 기존 실행기가 앱을 실행·수집·정리한 뒤 동일 PID의 원시 자료를 B4-2 분석기로 처리한다. 추가 비교는 `--case oom-after`, `--case cpu-before`, `--case cpu-after`, `--case deadlock-before`, `--case deadlock-after`로 진행할 수 있다.
+
+결과 표는 RSS(실제 점유 메모리, KiB), CPU(중앙처리장치 사용률, %), 메모리 증가율(KiB/s), 상태를 보여 준다. `MONITOR_LOG=` 뒤에 원본 로그 전체 경로가 나온다. 연습 모드의 로그는 실제 장애 증거가 아니다. 기존 관제 도구는 경보를 관측 창이 끝난 뒤 표시하며 자동 종료나 누수 확정은 하지 않는다.
+
 ## 실습 4.1 — 선행 monitor.sh 확인
 
 4-1 저장소의 보관본을 읽기 전용으로 확인한다. 실제 경로는 사용자가 확인한다.

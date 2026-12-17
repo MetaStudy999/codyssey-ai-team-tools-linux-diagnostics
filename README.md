@@ -100,6 +100,28 @@ bash scripts/diagnostics.sh preflight "$APP"
 bash scripts/diagnostics.sh collect "$PID" "$RUN_DIR/pid-samples" 30 1
 ```
 
+### 관제 간편 실행 (입문자 권장)
+
+저장소 루트의 Ubuntu 터미널에서 PID나 결과 폴더를 입력할 필요 없이 실행한다.
+
+```bash
+bash scripts/run-monitor.sh --practice
+```
+
+안전한 연습으로 실제 장애를 발생시키지 않는다. 약 6초 후 표와 원본 로그 위치가 출력된다. 실행 중인 본인 계정의 장애 앱을 관제하려면 다음 한 줄을 사용한다.
+
+```bash
+bash scripts/run-monitor.sh
+```
+
+앱이 한 개일 때만 자동 선택한다. 없으면 안내만 하고, 여러 개면 PID 선택 명령을 보여 준다. 기존 격리 실습과 함께 관제하려면 아래 명령을 사용한다(기존 run-app.sh의 격리 및 사전 조건 필요).
+
+```bash
+bash scripts/run-monitor.sh --case oom-before
+```
+
+격리 실습은 기존 실행기의 PID 표본을 종료 후 B4-2 증가율 분석기로 분석한다. 모든 결과는 HOME의 새 `b42-monitor.XXXXXXXX`에 보존하고 원본 로그 위치를 `MONITOR_LOG=`로 출력한다. 기존 프로세스 종료, 설정 변경 및 4-1 관제 변경은 하지 않는다. [입문자 따라하기](docs/labs/04-monitoring-and-evidence.md#관제-간편-실행).
+
 대상 프로세스의 메모리 증가 패턴과 연속 증가 경보를 별도로 확인하려면 아래 신규 B4-2 관제 스크립트를 사용한다. 4-1의 시스템 전체 관제 스크립트는 변경하지 않는다. 실행 폴더는 새로 생성될 이름이어야 한다.
 
 ```bash
