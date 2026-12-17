@@ -2,9 +2,11 @@
 
 컴퓨터가 갑자기 느려지거나 멈췄을 때 원인 찾아 고치기 — 메모리 누수, CPU 과점유, 교착상태를 관측하고 증거 기반 장애 보고서를 작성한다.
 
-> 현재 상태: 기존 필수 요구 기술 검증 4/6, 평가 기술·형식 검증 7/20. CPU 실제 PID 과점유는 BLOCKED(이전 실측 FAIL), 사용자 수행 및 공식 평가는 미검증. 2026-12-16 안전 수집·후처리 개선 결과는 아래 링크에서 확인한다.
+> 현재 상태: 기존 필수 요구 기술 검증 4/6, 평가 기술·형식 검증 7/20. CPU 실제 PID 과점유는 BLOCKED(이전 실측 FAIL), 사용자는 2026-12-17 iMac OrbStack에서 정상 부트와 6개 장애 비교 시험을 수행했다(제공 출력 기반). 원시 파일 독립 검증, 구두·공식 평가는 미완료.
 
 **기술 보완:** [IP01~IP10](harness/plans/ip01-ip10.md) · [증거 무결성](docs/evidence/integrity.md) · [최신 검증 기록](docs/evidence/2026-12-16-b4-2-integrity.md)
+
+**2026-12-17 현장 실습:** [현장 증거 색인](docs/evidence/2026-12-17-b4-2-user-field.md) · [새 보고서 3건](docs/reports/README.md#2026-12-17-사용자-현장-실습-보고서)
 
 **최종 평가 준비:** [6요구·20문항 현황](docs/evaluation/final-readiness.md) · [장애 보고서 3건](docs/reports/README.md) · [입문자 코드 해설](docs/evaluation/beginner-code-guide.md) · [발표·시연](docs/presentation/slides.md) · [제출 확인](docs/submission/final-checklist.md)
 
@@ -110,7 +112,7 @@ python3 src/analysis/summarize.py "$RUN_DIR/pid-samples" --format csv
 
 ### 제3장. 장애 재현 앱 실행 환경 구축
 
-[제3장 따라하기 교안](docs/chapters/03-diagnostic-app-environment.md) · [제3장 실습](docs/labs/03-diagnostic-app-environment.md) — 문서 완료, 기존 x86_64 부트·오류 시험 PASS, 사용자 실습 미검증.
+[제3장 따라하기 교안](docs/chapters/03-diagnostic-app-environment.md) · [제3장 실습](docs/labs/03-diagnostic-app-environment.md) — 문서 완료, 기존 x86_64 부트·오류 시험 PASS, 사용자 정상 부트 관측(외부 정리 오류 별도).
 
 - 3.1 일반 사용자와 AGENT_HOME/PORT/UPLOAD_DIR/KEY_PATH/LOG_DIR
 - 3.2 secret.key와 디렉터리 권한 및 15034 바인딩
@@ -119,7 +121,7 @@ python3 src/analysis/summarize.py "$RUN_DIR/pid-samples" --format csv
 
 ### 제4장. 관제 도구 및 증거 수집
 
-[제4장 따라하기 교안](docs/chapters/04-monitoring-and-evidence.md) · [제4장 실습](docs/labs/04-monitoring-and-evidence.md) — 문서 완료, 기존 격리 관측 근거 확보, 사용자 환경 미검증.
+[제4장 따라하기 교안](docs/chapters/04-monitoring-and-evidence.md) · [제4장 실습](docs/labs/04-monitoring-and-evidence.md) — 문서 완료, 기존 격리 관측 근거 확보, 사용자 환경의 PID 관측 출력 확인(원시 파일 미검증).
 
 - 4.1 monitor.sh와 프로세스별 CPU·물리 메모리 측정
 - 4.2 ps/top/htop/pstree 및 스레드 도구 옵션
@@ -128,7 +130,7 @@ python3 src/analysis/summarize.py "$RUN_DIR/pid-samples" --format csv
 
 ### 제5장. 메모리 누수와 보호 종료 분석
 
-[제5장 따라하기 교안](docs/chapters/05-memory-leak-and-guard.md) · [제5장 실습](docs/labs/05-memory-leak-and-guard.md) — 문서 완료, 기존 메모리 조치 전후 PASS, 사용자 환경 미검증.
+[제5장 따라하기 교안](docs/chapters/05-memory-leak-and-guard.md) · [제5장 실습](docs/labs/05-memory-leak-and-guard.md) — 문서 완료, 기존 메모리 조치 전후 PASS, 사용자 18→33초 확인.
 
 - 5.1 힙·물리 메모리·누수 증가 패턴
 - 5.2 MemoryGuard 임계치 초과 및 SELF-TERMINATED 증거
@@ -138,7 +140,7 @@ python3 src/analysis/summarize.py "$RUN_DIR/pid-samples" --format csv
 
 ### 제6장. CPU 과점유와 Watchdog 분석
 
-[제6장 따라하기 교안](docs/chapters/06-cpu-spike-and-watchdog.md) · [제6장 실습](docs/labs/06-cpu-spike-and-watchdog.md) — Watchdog 종료·전후 비교 PASS, 실제 PID 과점유 BLOCKED, 사용자 환경 미검증.
+[제6장 따라하기 교안](docs/chapters/06-cpu-spike-and-watchdog.md) · [제6장 실습](docs/labs/06-cpu-spike-and-watchdog.md) — Watchdog 종료·전후 비교 PASS, 실제 PID 과점유 BLOCKED, 사용자 실제 PID 최대 4.95%로 미충족 유지.
 
 - 6.1 전체 CPU 부하와 특정 프로세스 사용률의 차이
 - 6.2 CPU 급상승 구간과 보호 종료 로그 수집
@@ -147,7 +149,7 @@ python3 src/analysis/summarize.py "$RUN_DIR/pid-samples" --format csv
 
 ### 제7장. 교착상태와 스레드 대기 분석
 
-[제7장 따라하기 교안](docs/chapters/07-deadlock-and-thread-wait.md) · [제7장 실습](docs/labs/07-deadlock-and-thread-wait.md) — 기존 x86_64 교착상태 조치 전후 PASS, 사용자 환경 미검증.
+[제7장 따라하기 교안](docs/chapters/07-deadlock-and-thread-wait.md) · [제7장 실습](docs/labs/07-deadlock-and-thread-wait.md) — 기존 x86_64 교착상태 조치 전후 PASS, 사용자 true/false 비교 확인.
 
 - 7.1 식사하는 철학자 문제와 교착상태 4대 조건
 - 7.2 PID 유지·CPU/MEM 정체·마지막 WAITING/BLOCKED 로그
@@ -157,7 +159,7 @@ python3 src/analysis/summarize.py "$RUN_DIR/pid-samples" --format csv
 
 ### 제8장. 장애 분석 리포트 3건 작성
 
-[제8장 따라하기 교안](docs/chapters/08-three-incident-reports.md) · [제8장 실습](docs/labs/08-three-incident-reports.md) — 보고서 3건 및 형식·증거 연결 완료, CPU 실제 과점유 증거 미충족, 사용자 수행 미검증.
+[제8장 따라하기 교안](docs/chapters/08-three-incident-reports.md) · [제8장 실습](docs/labs/08-three-incident-reports.md) — 보고서 3건 및 형식·증거 연결 완료, CPU 실제 과점유 증거 미충족, 사용자 현장 보고서 추가.
 
 - 8.1 GitHub Issue 형태의 Description/Evidence/Root Cause/Workaround
 - 8.2 OOM·CPU·Deadlock별 필수 증거 및 Before & After 표
@@ -175,7 +177,7 @@ python3 src/analysis/summarize.py "$RUN_DIR/pid-samples" --format csv
 
 ### 제10장. 통합 검증과 실습 환경 복구
 
-[제10장 따라하기 교안](docs/chapters/10-integration-and-environment-recovery.md) · [제10장 실습](docs/labs/10-integration-and-environment-recovery.md) — 증거 파일 구조 시험 4/4 PASS, 기존 격리 정리 19/19 PASS, CPU 필수 증거 및 사용자 환경 미검증.
+[제10장 따라하기 교안](docs/chapters/10-integration-and-environment-recovery.md) · [제10장 실습](docs/labs/10-integration-and-environment-recovery.md) — 증거 파일 구조 시험 4/4 PASS, 기존 격리 정리 19/19 PASS, CPU 필수 증거 미충족, 사용자 정리 및 B4-1 최종 조회 증거 추가.
 
 - 10.1 세 장애의 재현 조건·증거 누락 점검
 - 10.2 안전한 프로세스 종료·환경 변수 원상복구
@@ -195,12 +197,12 @@ bash tests/diagnostics-safe.sh
 
 [안전 CI](.github/workflows/safe-checks.yml) · [개선 시험 증거](docs/evidence/2026-12-16-b4-2-improvements.md). 지정 개발 브랜치·IP 브랜치·main의 코드·시험·문서·CI 변경 시 안전 시험과 증거 해시·문서 구문 검사를 실행한다. 제공 앱은 실행하지 않는다. [이전 안전 CI](docs/evidence/2026-12-16-b4-2-github-actions.md)와 [최신 보완 증거](docs/evidence/2026-12-16-b4-2-integrity.md)는 구분한다.
 
-[요구사항·시험 추적표](docs/evaluation/traceability.md) · [사전 점검 시험 기록](docs/progress.md#mission-dev-20261212-01) · [제공 앱 실행 명령 및 증거](docs/evidence/2026-12-12-b4-2.md). x86_64 Linux 격리 환경의 시험 결과이며, 사용자 VM·학습자 직접 수행은 `NOT_VERIFIED`다.
+[요구사항·시험 추적표](docs/evaluation/traceability.md) · [사전 점검 시험 기록](docs/progress.md#mission-dev-20261212-01) · [제공 앱 실행 명령 및 증거](docs/evidence/2026-12-12-b4-2.md). x86_64 Linux 격리 환경의 시험 결과이며, 이전 시험 결과이며 사용자 환경은 [12월 17일 별도 실습 기록](docs/evidence/2026-12-17-b4-2-user-field.md)으로 구분한다.
 
 ## 16. 평가 준비
 [공식 평가 원문](docs/evaluation/criteria.md) · [요구사항 및 평가 추적표](docs/evaluation/traceability.md) · [미션 요구사항](docs/mission.md)
 
-공식 체크리스트 20문항의 순서를 유지하고 문항별 답변·설명·제품 근거·재현 명령을 연결했다. 기술·형식 기준 7/20을 검증했다. 학습자 직접 수행과 공식 평가는 미실시다.
+공식 체크리스트 20문항의 순서를 유지하고 문항별 답변·설명·제품 근거·재현 명령을 연결했다. 기술·형식 기준 7/20을 검증했다. 사용자의 현장 실습은 별도 기록했다. 학습자 구두 설명 및 공식 평가는 미실시다.
 
 [실전 평가 안내](docs/evaluation/EVALUATION_GUIDE.md) · [답변 초안](docs/evaluation/answers.md) · [근거 목록](docs/evaluation/evidence.md) · [재현 계획](docs/evaluation/reproduction.md) · [모의 평가](docs/evaluation/rehearsal.md). 공식 채점 방식 및 점수는 확인되지 않았다.
 
