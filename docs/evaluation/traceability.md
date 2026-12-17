@@ -49,3 +49,16 @@
 ## FP 최종 평가 준비 (2026-12-16)
 
 [요구사항·20문항 빠른 검토](final-readiness.md) · [입문자 코드 해설](beginner-code-guide.md) · [직접 모의 평가 기록지](rehearsal-record.md). 공식 판정은 기존 4/6 및 7/20 유지, CPU 실제 PID 과점유 BLOCKED, 사용자 직접 수행 및 공식 평가 미실시.
+
+## 2026-12-17 현장 실습 근거 연결
+
+- **2026-12-17 사용자 현장 실습:** [현장 관측 및 한계](../evidence/2026-12-17-b4-2-user-field.md) · [보고서 3건](../reports/README.md#2026-12-17-사용자-현장-실습-보고서). 사용자 제공 터미널 출력 기반, 원본 전체·공식 평가 미검증. 기존 보존 및 기술 판정 유지.
+
+| 요구·문항 | 추가 연결 | 기존 판정 |
+|---|---|---|
+| R01 / E07·E08 | [새 보고서 3건](../reports/README.md#2026-12-17-사용자-현장-실습-보고서) | R01 NOT_VERIFIED, E07·E08 형식 PASS |
+| R02·R06 | [격리, 정상 부트, 정리 및 B4-1 최종 조회](../evidence/2026-12-17-b4-2-user-field.md) | PASS 유지 |
+| R03 / E01·E02 | [메모리](../reports/2026-12-17-user/oom.md) | PASS |
+| R04 / E03·E04 | [CPU](../reports/2026-12-17-user/cpu.md) | R04·E03 BLOCKED, E04 PASS |
+| R05 / E05·E06 | [교착상태](../reports/2026-12-17-user/deadlock.md) | PASS |
+| E09~E20 | [최종 평가 현황](final-readiness.md#2026-12-17-사용자-현장-평가-근거) | 학습자 설명 NOT_VERIFIED |
