@@ -68,6 +68,26 @@ git clone https://github.com/MetaStudy999/codyssey-ai-team-tools-linux-diagnosti
 cd codyssey-ai-team-tools-linux-diagnostics
 ```
 
+### 간편 실행 (권장)
+
+`./agent-leak-app-x86`을 환경 설정 없이 직접 실행하면 `AGENT_HOME` 누락으로 부트가 실패할 수 있다. [run-app.sh](scripts/run-app.sh)는 기존 격리 시험기를 호출하여 제공 ZIP 압축 해제, 실습용 디렉터리·키·환경변수 설정, 자원 제한, 부트 관측, 결과 보존 및 정리를 자동으로 처리한다. 제공 파일과 4-1 운영 관제 자체는 변경하지 않는다.
+
+```bash
+bash scripts/run-app.sh --help
+bash scripts/run-app.sh check
+bash scripts/run-app.sh boot
+```
+
+Linux 일반 계정, 사용자 systemd, cgroup v2, Bubblewrap, 기존 B4-1 실행 가능한 관제 파일이 필요하다. 기본 monitor 경로는 저장소의 형제 폴더 `codyssey-ai-team-tools-linux-monitor/bin/monitor.sh`이다. 실제 경로가 다르면 `--monitor`에 지정한다. `check`는 사전 조건만 검사하며 앱을 시작하지 않는다. 성공한 부트는 `RESULT=BOOT_OBSERVED`와 `EVIDENCE_DIR`을 출력한다. 실제 자원 제한 및 네임스페이스는 기존 시험기가 재확인한다. 사용 가능 조건이 아니면 종료하며 직접 실행으로 우회하지 않는다.
+
+```bash
+bash scripts/run-app.sh boot --monitor "$HOME/codyssey-ai-team-tools-linux-monitor/bin/monitor.sh"
+```
+
+결과는 기본적으로 HOME의 새 `b42-boot.XXXXXXXX` 폴더에 `launcher.log`, `launcher-status.txt`, `boot/conditions.txt`, `boot/console.log`, PID 표본과 B4-1 관제 로그로 보존한다. 이미 존재하는 다른 결과를 덮어쓰지 않는다. `--evidence-root`로 기존 쓰기 가능한 상위 폴더를 지정할 수 있다(저장소 내부는 Git 무시 폴더인 `run-results/`만 허용). 실제 사용자 환경의 부트는 별도 실측 대상이다. [간편 실행 및 결과 해석](docs/labs/03-diagnostic-app-environment.md#간편-실행-run-appsh) · [검증 기록](docs/evidence/2026-12-17-run-app-verification.md).
+
+### 수동 설정 및 사전 점검
+
 [환경 준비 실습](docs/labs/03-diagnostic-app-environment.md)에 따라 일반 계정에서 `APP`과 미션 환경 변수를 설정한다. `preflight`는 설정과 파일 형식을 확인하고 현재 네트워크의 TCP 15034 리슨 상태를 읽는다. 바인딩과 부트 성공은 별도 실측 항목이다.
 
 ```bash

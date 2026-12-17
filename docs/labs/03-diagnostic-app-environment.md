@@ -8,6 +8,55 @@
 
 **준비:** 격리 Linux VM 및 제2장 복구 조건, 일반 계정. 예상 40~90분. 조건 미충족 시 설정·실행을 중단한다.
 
+## 간편 실행 run-app.sh
+
+`./agent-leak-app-x86` 직접 실행 시 `Critical Env 'AGENT_HOME' is missing`이 표시되면 환경변수가 없는 것이 최초 원인이다. 그 뒤 나오는 `Skipped due to previous critical failure`는 이전 검사가 실패하여 다음 검사를 하지 않았다는 뜻이다. 이를 각각 파일이나 포트가 실패한 증거로 해석하지 않는다.
+
+정상 부트 관측, 메모리·CPU·교착 비교는 기존 격리 시험기 [diagnostics-live.sh](../../tests/diagnostics-live.sh)를 사용하는 [run-app.sh](../../scripts/run-app.sh)가 수행한다. 제공 ZIP에서 CPU 구조에 맞는 바이너리만 임시 디렉터리로 추출하고, 필요한 실습용 디렉터리·키·환경변수를 격리된 앱에 전달한다. `~/.bashrc` 등 사용자 설정이나 4-1 관제 서비스를 변경하지 않는다.
+
+저장소 루트의 Bash에서 실행:
+
+```bash
+bash scripts/run-app.sh --help
+bash scripts/run-app.sh check
+bash scripts/run-app.sh boot
+```
+
+`check`는 ZIP·실행 도구·4-1 관제 파일·사용자 systemd·cgroup v2 등 사전 조건을 읽는다. 실제 부트하지 않는다. `boot`는 일반 계정에서 CPU 100% (한 코어 상당), 메모리 768MiB, 스왑 0, 태스크 48, 90초 최대 단위 실행 시간, 제어 그룹 전체 정리 및 파일 크기 제한을 지정한다. 기존 시험기가 실제 제한값과 Bubblewrap 격리를 재확인한 후 앱을 실행한다. 호스트 15034 포트는 격리된 네트워크와 별개이며 기존 서비스나 방화벽을 변경하지 않는다. 조건이 불충분하면 실패 종료하고 일반 호스트 직접 실행으로 우회하지 않는다.
+
+비교할 조건을 각각 독립된 실행으로 선택할 수 있다(동시 실행하지 않고 첫 결과와 정리를 확인한 뒤 진행한다).
+
+```bash
+bash scripts/run-app.sh oom-before
+bash scripts/run-app.sh oom-after
+bash scripts/run-app.sh cpu-before
+bash scripts/run-app.sh cpu-after
+bash scripts/run-app.sh deadlock-before-low
+bash scripts/run-app.sh deadlock-after-low
+```
+
+기본 4-1 관제 파일(저장소 형제 폴더의 `bin/monitor.sh`)이 다르면 `--monitor /실제/경로/monitor.sh`로 지정한다. 기본 결과 상위 폴더는 HOME이며 `--evidence-root`는 기존 쓰기 가능한 폴더를 지정한다. 저장소 내부에 원시 로그를 둘 경우 Git에서 무시하는 `run-results/`만 허용한다. 기본 위치는 저장소 외부이고 실행 환경을 자동 설치하거나 변경하지 않는다.
+
+실행 결과에 표시된 `EVIDENCE_DIR` 값을 복사해 다음 명령에 지정한다(예시 경로가 아닌 실제 출력 경로를 사용):
+
+```bash
+read -r -p 'EVIDENCE_DIR 실제 경로: ' EVIDENCE
+cat "$EVIDENCE/launcher-status.txt"
+cat "$EVIDENCE/boot/conditions.txt"
+cat "$EVIDENCE/boot/console.log"
+```
+
+| 상태 | 의미 |
+|---|---|
+| BOOT_OBSERVED | `boot_observed`, PID·관제·샘플 로그, 정리 및 시험기 성공 증거가 모두 확인됨 |
+| CAPTURE_COMPLETE | 선택한 장애 관측 시험기 종료 및 정리 확인; 원인이나 평가 PASS는 별도 판단 |
+| UNIT_FAILED | 격리 단위 또는 시험기가 실패함; 실패 코드를 전달하고 로그를 보존 |
+| CAPTURE_NOT_VERIFIED | 필수 조건·정리 증거 부족, 성공 처리하지 않음 |
+| BOOT_NOT_VERIFIED | 시험기 종료 0이지만 정상 부트 증거 부족, 성공 처리하지 않음 |
+| LOG_WRITE_FAILED | 실행 출력 기록 실패 |
+
+새 실행마다 증거 폴더를 개별 생성하여 이전 실행의 로그를 보존한다. 사전 조건 실패 시에는 단위를 시작하거나 결과 폴더를 만들지 않는다. [간편 실행 자동 검증 근거](../evidence/2026-12-17-run-app-verification.md).
+
 ## 실습 3.1 — 전용 작업 경로 생성
 
 **필수:** 제2장 안전 조건 충족, 격리 Linux 게스트, 일반 사용자, 호스트 자원 여유 및 VM 자원 상한 확인, 복구 콘솔, 외부 네트워크 차단/격리. 이 장은 최대 관측 시간을 정한 부트 시험이며 실제 자원 장애 실험은 뒤에서 수행한다.
