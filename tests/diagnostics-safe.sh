@@ -53,3 +53,33 @@ cp "$work/capture/conditions.txt" "$work/original-conditions.txt"
 grep -q 'File exists' "$work/duplicate.log"
 cmp "$work/original-conditions.txt" "$work/capture/conditions.txt"
 printf 'PASS existing evidence folder not overwritten\n'
+
+# 새 B4-2 monitor.sh는 일반 sleep PID만 관측한다. 제공 앱은 실행하지 않는다.
+bash -n "$repo/scripts/monitor.sh"
+monitor=(bash "$repo/scripts/monitor.sh")
+"${monitor[@]}" --help | grep -q 'Usage: bash scripts/monitor.sh'
+sleep 4 &
+target=$!
+"${monitor[@]}" "$target" "$work/monitor" 2 1 999999999 1
+python3 - "$work/monitor" "$target" <<'PY'
+import csv
+from pathlib import Path
+import sys
+p = Path(sys.argv[1])
+with (p / 'monitor.log').open(newline='') as stream:
+    rows = list(csv.DictReader(stream, delimiter='\t'))
+assert len(rows) == 2 and all(r['pid'] == sys.argv[2] for r in rows)
+assert rows[0]['status'] == 'BASELINE' and rows[0]['rss_growth_kib_per_sec'] == 'NA'
+assert rows[1]['status'] == 'NORMAL' and rows[1]['required_intervals'] == '1'
+print('PASS monitor benign PID capture and RSS threshold log')
+PY
+status=0
+"${monitor[@]}" "$target" "$work/invalid-monitor" 2 1 0 1 > "$work/monitor-error" 2>&1 || status=$?
+[[ $status == 2 && ! -e $work/invalid-monitor ]]
+printf 'PASS monitor invalid threshold rejected before capture\n'
+cp "$work/monitor/monitor.log" "$work/monitor-original.log"
+status=0
+"${monitor[@]}" "$$" "$work/monitor" 2 1 > "$work/monitor-duplicate" 2>&1 || status=$?
+[[ $status == 1 ]]
+cmp "$work/monitor-original.log" "$work/monitor/monitor.log"
+printf 'PASS monitor existing evidence not overwritten\n'
