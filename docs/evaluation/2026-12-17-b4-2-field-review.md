@@ -2,6 +2,8 @@
 
 2026-12-17 한국 표준시(KST) 현장 관측을 기준으로 설명한다. E01~E20은 저장소의 내부 추적 ID이며 [평가 원문](criteria.md)의 순서를 따른다. 문항마다 답변을 먼저 말해 보고, 관련 함수에서 수치의 출처를 찾은 뒤 해당 다이어그램의 화살표를 따라 근거를 설명한다. 기술·형식 판정은 7 PASS, E03은 BLOCKED다. E09~E20의 학습자 설명·판단과 공식 채점은 NOT_VERIFIED다. [최종 현장 검증](../evidence/2026-12-17-b4-2-final-verification.md) · [기존 답변·시연 안내](EVALUATION_GUIDE.md)
 
+네이토 지적 이후 보완된 내용은 [E09·10·11·13~20 문항별 근거와 실행 명령](2026-12-17-naeto-remediation.md)을 먼저 확인한다. 이 문서의 현장 관측과 당시 판정을 보존하며, E09·16의 새 관제 구현은 과거 현장 증거와 구분한다.
+
 ## 처음 읽을 때 보는 용어
 
 | 용어 | 표에서 읽는 방법 |
@@ -69,7 +71,7 @@ b42_report() {
 
 | ID | 실제 근거와 소스·함수 | 읽기 전용 명령 | 입문자용 답변과 부족한 사항 | 다이어그램 |
 |---|---|---|---|---|
-| E09 | B4-1 관제 `MEM`은 `/proc/meminfo`의 `MemTotal`과 `MemAvailable`로 계산한 시스템 전체 비율이다. B4-2 수집 [`collect()`](../../scripts/diagnostics.sh#L84)는 `ps -p PID -o pid,ppid,lstart,stat,%cpu,rss,etime,comm`의 RSS 열을, [`read_process_samples()`](../../src/analysis/summarize.py#L80)는 그 KiB 값을 읽는다. [B4-1 monitor.sh mem_percent()](https://github.com/MetaStudy999/codyssey-ai-team-tools-linux-monitor/blob/9d6fad2998a7945ddd26c6b955658b21bec96aa1/bin/monitor.sh#L93) | `tail -n 3 "$B42_EVIDENCE/oom-before/monitor/monitor.log"` 및 `b42_rss_tail oom-before` | 컴퓨터 전체에서 차지한 비율과 앱 하나가 차지한 실제 메모리 크기를 구분해 설명한다. 학습자 설명 **NOT_VERIFIED**. | [메모리](#메모리-관측과-보호-종료) · [보고서](#표본에서-보고서까지) |
+| E09 | B4-1 관제 `MEM`은 `/proc/meminfo`의 `MemTotal`과 `MemAvailable`로 계산한 시스템 전체 비율이다. B4-2 수집 [`collect()`](../../scripts/diagnostics.sh#L84)는 `ps -p PID -o pid,ppid,lstart,stat,%cpu,rss,etime,comm`의 RSS 열을, [`read_process_samples()`](../../src/analysis/summarize.py#L80)는 그 KiB 값을 읽는다. [B4-1 monitor.sh mem_percent()](https://github.com/MetaStudy999/codyssey-ai-team-tools-linux-monitor/blob/9d6fad2998a7945ddd26c6b955658b21bec96aa1/bin/monitor.sh#L93) | `tail -n 3 "$B42_EVIDENCE/oom-before/monitor/monitor.log"` 및 `b42_rss_tail oom-before` | 컴퓨터 전체에서 차지한 비율과 앱 하나가 차지한 실제 메모리 크기를 구분해 설명한다. 신규 [B4-2 monitor.sh](../../scripts/monitor.sh)로 PID별 RSS 증가율을 기록한다. 학습자 설명 **NOT_VERIFIED**. | [메모리](#메모리-관측과-보호-종료) · [보고서](#표본에서-보고서까지) |
 | E10 | [`collect()`](../../scripts/diagnostics.sh#L84), [`read_process_stat()`](../../scripts/diagnostics.sh#L70)에서 `ps -p`는 PID 선택, `-o`는 열 선택, `%cpu`는 생존 기간 평균이다. 구간 CPU는 누적 틱 차이를 실제 경과 시간으로 나눈다. `ps -L`은 스레드 표본을 남긴다. [시험기의 `top -H`](../../tests/diagnostics-live.sh#L145) 옵션은 이전 별도 시험의 스레드 관측용이다. [측정 계약](../design/data-flow.md) | `python3 src/analysis/summarize.py "$B42_EVIDENCE/cpu-after/pid-samples" --format cpu-text` | 처음부터의 평균과 방금 1초 남짓의 사용량은 서로 다른 질문에 답한다. `-H`는 스레드별 화면을 연다. 학습자 설명 **NOT_VERIFIED**. | [CPU](#cpu-지표와-종료-사유) · [보고서](#표본에서-보고서까지) |
 | E11 | PID·시작 틱 유지 → RSS·CPU 정체 → 마지막 작업 로그 → `ps -L`의 스레드 대기와 앱 보유·요청을 대조했다. [`read_process_stat()`](../../scripts/diagnostics.sh#L70), [`collect()`](../../scripts/diagnostics.sh#L84). [교착 검증](../evidence/2026-12-17-b4-2-final-verification.md#cp07-교착상태) | `b42_summary deadlock-before-low`, `b42_rss_tail deadlock-before-low`, `b42_app deadlock-before-low BLOCKED`, `b42_threads deadlock-before-low` | 살아 있는지 먼저 보고, 진행이 끊긴 시점과 서로 무엇을 기다리는지 확인한다. 학습자 설명·시연 **NOT_VERIFIED**. | [교착](#스레드-자원과-순환-대기) · [보고서](#표본에서-보고서까지) |
 
@@ -86,7 +88,7 @@ b42_report() {
 
 | ID | 실제 근거와 소스·함수 | 읽기 전용 명령 | 입문자용 답변과 부족한 사항 | 다이어그램 |
 |---|---|---|---|---|
-| E16 | 두 메모리 케이스의 계단식 RSS 상승과 서로 다른 시작 틱이 근거다. [`collect()`](../../scripts/diagnostics.sh#L84), [`read_capture()`](../../src/analysis/summarize.py#L145), [`validate_clock()`](../../src/analysis/summarize.py#L108). [기존 답변 초안](answers.md#b4-2-e16) | `b42_summary oom-before` 및 `b42_rss_tail oom-after` | 관제기에 PID와 시작 틱별 RSS 증가율을 기록하고, 몇 구간 연속 상승하면 경고하도록 제안한다. 실제 경보 구현·오탐률·학습자 설명 **NOT_VERIFIED**. | [메모리](#메모리-관측과-보호-종료) · [운영](#운영-개선안을-설명하는-순서) |
+| E16 | 두 메모리 케이스의 계단식 RSS 상승과 서로 다른 시작 틱이 근거다. [`collect()`](../../scripts/diagnostics.sh#L84), [`read_capture()`](../../src/analysis/summarize.py#L145), [`validate_clock()`](../../src/analysis/summarize.py#L108). [기존 답변 초안](answers.md#b4-2-e16) | `b42_summary oom-before` 및 `b42_rss_tail oom-after` | 신규 B4-2 monitor.sh로 PID와 시작 틱별 RSS 증가율을 기록하고 설정 구간만큼 연속 상승하면 관측 창 종료 후 경고한다. [구현과 운영 제안](2026-12-17-naeto-remediation.md#e16-운영-관제-개선). 제공 앱의 경보 오탐률·학습자 설명 **NOT_VERIFIED**. | [메모리](#메모리-관측과-보호-종료) · [운영](#운영-개선안을-설명하는-순서) |
 | E17 | 가령 응답이 필요한 서비스에서는 PID가 살아 있는 교착이 단순 프로세스 점검에 가려질 수 있다. [`collect()`](../../scripts/diagnostics.sh#L84)가 생존·자원 추이를 제공한다. [세 현장 사례](../reports/README.md) | `b42_summary deadlock-before-low`, `b42_summary oom-after`, `b42_summary cpu-after` | 예시는 요청이 중요한 서비스에서 교착을 우선시하고 공통 락 획득 순서와 응답 시간 감시를 제안한다. 실제 서비스 영향과 학습자 판단 **NOT_VERIFIED**. | [교착](#스레드-자원과-순환-대기) · [운영](#운영-개선안을-설명하는-순서) |
 | E18 | 메모리 압력과 교착 증거는 서로 다른 실행에서 확보했다. [시험기 메모리 이벤트 저장](../../tests/diagnostics-live.sh#L82)과 [`collect()`](../../scripts/diagnostics.sh#L84)의 스레드 관측 근거가 있다. [기존 답변 초안](answers.md#b4-2-e18) | `b42_app oom-after MemoryGuard` 및 `b42_threads deadlock-before-low` | 먼저 시스템이 메모리 고갈로 악화되는지와 사용자 영향을 확인한다. 안전하게 확보할 수 있으면 로그·스레드 상태를 보존하고, 격리 후 대기 고리를 분석한다. 동시 장애 실측 및 학습자 판단 **NOT_VERIFIED**. | [메모리](#메모리-관측과-보호-종료) · [교착](#스레드-자원과-순환-대기) · [운영](#운영-개선안을-설명하는-순서) |
 | E19 | RSS 증가, 내부 CPU 위반, 자원 순환 대기가 실제 근거다. [`collect()`](../../scripts/diagnostics.sh#L84)는 관측 함수이며 앱 결함을 수정할 수 있는 소스는 제공되지 않았다. [기존 답변 초안](answers.md#b4-2-e19) | `b42_app oom-after MemoryGuard`, `b42_app cpu-after 'Threshold Violated'`, `b42_app deadlock-before-low 'LOCK ACQUIRED\|Status: BLOCKED'` | 메모리는 보관 데이터 개수·수명을 제한하고, CPU는 배치당 작업량을 제한하며, 교착은 락 획득 순서를 통일하는 개선안을 제시한다. 코드 적용·검증 및 학습자 설명 **NOT_VERIFIED**. | [운영](#운영-개선안을-설명하는-순서) |
@@ -153,4 +155,4 @@ flowchart TD
     C --> D[가정한 상황, 검증할 조건, 정리 결과 설명]
 ```
 
-이 도식은 E16~E20의 답변을 구성하는 순서다. 제안한 경보나 코드 개선은 실측 결과에 기반한 설계 예시다. [문항별 기존 답변](answers.md#b4-2-e16) · [현장 점검 결과](../evidence/2026-12-17-b4-2-final-verification.md#cp01cp10-판정)
+이 도식은 E16~E20의 답변을 구성하는 순서다. 운영 상시 관제와 제공 앱의 코드 개선은 실측 결과에 기반한 설계 예시다. 신규 PID별 유한 창 경보는 별도 구현·안전 검증 범위다. [문항별 기존 답변](answers.md#b4-2-e16) · [현장 점검 결과](../evidence/2026-12-17-b4-2-final-verification.md#cp01cp10-판정)

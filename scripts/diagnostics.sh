@@ -104,8 +104,8 @@ collect() {
   for (( items=0; items<count; items++ )); do
     time=$(date '+%FT%TZ') || return 1
     sample_ok=true
-    sample=$(ps -p "$pid" -o pid,ppid,lstart,stat,%cpu,rss,etime,comm) || sample_ok=false
-    threads=$(ps -L -p "$pid" -o pid,lwp,stat,wchan:32,comm) || sample_ok=false
+    sample=$(ps -p "$pid" -o pid,ppid,lstart,stat,%cpu,rss,etime,comm) || sample_ok=false # -p: 대상 PID, -o: 열 선택, %cpu: 수명 평균, rss: 물리 메모리 KiB.
+    threads=$(ps -L -p "$pid" -o pid,lwp,stat,wchan:32,comm) || sample_ok=false # -L: 스레드별 표시, lwp: 스레드 ID, stat: 상태, wchan:32: 커널 대기 위치 최대 너비 32(스택 아님).
     if ! read_process_stat "$pid" || [[ $process_start != "$start" ]]; then
       status=target_unavailable_or_changed
       break
@@ -114,9 +114,9 @@ collect() {
       status=ps_failed
       break
     fi
-    read -r uptime _ < /proc/uptime || return 1
+    read -r uptime _ < /proc/uptime || return 1 # 실제 경과 시간: UTC 시계 보정으로 인한 계산 오류 방지.
     cpu=NA
-    if [[ -n $previous_uptime ]]; then
+    if [[ -n $previous_uptime ]]; then # CPU 누적 틱 차이 / CLK_TCK / 실제 경과 초 × 100: 논리 코어 하나 기준.
       cpu=$(awk -v old_time="$previous_uptime" -v new_time="$uptime" \
         -v ticks="$((process_cpu_ticks - previous_ticks))" -v hz="$ticks_per_second" 'BEGIN {
           if (new_time > old_time && ticks >= 0) printf "%.2f", 100*ticks/hz/(new_time-old_time)

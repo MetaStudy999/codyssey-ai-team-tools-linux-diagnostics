@@ -8,6 +8,8 @@
 
 **2026-12-17 현장 실습** [최종 현장 검증](docs/evidence/2026-12-17-b4-2-final-verification.md) · [평가 20문항 입문자 안내](docs/evaluation/2026-12-17-b4-2-field-review.md) · [기존 현장 증거 색인](docs/evidence/2026-12-17-b4-2-user-field.md) · [현장 보고서 3건](docs/reports/README.md#2026-12-17-사용자-현장-실습-보고서)
 
+**네이토 FAIL #9~11, #13~20 보완:** [11문항 보완 및 근거](docs/evaluation/2026-12-17-naeto-remediation.md) · [신규 B4-2 PID 관제 monitor.sh](scripts/monitor.sh) · [RSS 경보 분석기](src/analysis/monitor_alerts.py) · [안전 검증 결과](docs/evidence/2026-12-17-naeto-remediation-verification.md). 문서·코드 보완과 공식 재평가 결과는 구분한다.
+
 **최종 평가 준비:** [6요구·20문항 현황](docs/evaluation/final-readiness.md) · [장애 보고서 3건](docs/reports/README.md) · [입문자 코드 해설](docs/evaluation/beginner-code-guide.md) · [발표·시연](docs/presentation/slides.md) · [제출 확인](docs/submission/final-checklist.md)
 
 **대상별 바로가기:** [AI 평가·전문가](docs/evaluation/EVALUATION_GUIDE.md) · [입문자](#13-장별-따라하기) · [개발자](#12-빠른-시작) · [발표·포트폴리오](#19-발표-및-포트폴리오) · [AI 운영 지침](AGENTS.md)
@@ -77,6 +79,16 @@ bash scripts/diagnostics.sh preflight "$APP"
 ```bash
 bash scripts/diagnostics.sh collect "$PID" "$RUN_DIR/pid-samples" 30 1
 ```
+
+대상 프로세스의 메모리 증가 패턴과 연속 증가 경보를 별도로 확인하려면 아래 신규 B4-2 관제 스크립트를 사용한다. 4-1의 시스템 전체 관제 스크립트는 변경하지 않는다. 실행 폴더는 새로 생성될 이름이어야 한다.
+
+```bash
+bash scripts/monitor.sh --help
+bash scripts/monitor.sh "$PID" "$RUN_DIR/pid-monitor" 10 1 1024 3
+cat "$RUN_DIR/pid-monitor/monitor.log"
+```
+
+표본 10개, 1초 간격, RSS 증가율 1024 KiB/s 이상 3구간 연속이면 관측 창 종료 시 경고한다. 첫 표본은 `NA`; 누수 확정 또는 자동 종료는 하지 않는다. [데이터 추출 및 운영 개선](docs/evaluation/2026-12-17-naeto-remediation.md#e09-monitorsh와-메모리-추적).
 
 `30 1`은 최대 30개를 1초 간격으로 수집한다는 뜻이다. 첫 수집은 즉시 이뤄지고 대상이 바뀌거나 사라지면 관측을 멈춘다. 출력에는 환경·PID·시작 시점을 담은 `conditions.txt`, RSS(KiB)와 `ps` 생존 기간 평균 CPU의 `samples.log`, `ps -L`의 `threads.log`, 한 코어를 100%로 계산한 구간 CPU의 `cpu.log`가 있다. 구간의 첫 값 `NA`는 비교할 이전 표본이 없음을 뜻한다. `collector_status`는 수집기 상태를 설명한다. 앱의 `console.log`, 앱 로그, 설정값, 바이너리 지문, 종료 코드 및 근거는 실습에서 별도로 기록해 같은 실행 폴더에 보존한다. 4-1 호스트 지표와 비교할 때에는 대상 PID와 UTC 시각을 함께 기록한다.
 

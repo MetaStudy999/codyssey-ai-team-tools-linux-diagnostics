@@ -29,14 +29,14 @@
 | [E06](answers.md#b4-2-e06) | CPU 30%, 메모리 512 MB 고정 후 true/false 비교, false에서 작업 로그 지속 | PASS |
 | [E07](answers.md#b4-2-e07) | 세 보고서의 현상·증거·원인·조치 및 Before/After 구조를 확인 | PASS (형식) |
 | [E08](answers.md#b4-2-e08) | 사례마다 PID·UTC 시각·로그 메시지 연결; 서로 다른 실행의 PID 혼용 금지 | PASS (근거 형식) |
-| [E09](answers.md#b4-2-e09) | 4-1은 시스템 MEM, B4-2 ps RSS는 대상 PID의 KiB. 실제 명령과 열 설명 | NOT_VERIFIED |
+| [E09](answers.md#b4-2-e09) | 4-1은 시스템 MEM, 신규 B4-2 monitor.sh는 대상 PID의 RSS KiB·증가율 기록. [명령과 열 설명](2026-12-17-naeto-remediation.md#e09-monitorsh와-메모리-추적) | NOT_VERIFIED |
 | [E10](answers.md#b4-2-e10) | ps는 생존 평균, /proc 차분은 PID 측정 구간, top -H는 스레드별 관측 | NOT_VERIFIED |
 | [E11](answers.md#b4-2-e11) | PID 생존 확인, 자원 추이·로그 시각·스레드 대기 대조, 순환 의존 관계 연결 | NOT_VERIFIED |
 | [E12](answers.md#b4-2-e12) | MemoryGuard 보호 종료와 커널 OOM 구분. cgroup oom/oom_kill 증가 0 | NOT_VERIFIED |
 | [E13](answers.md#b4-2-e13) | 실제 과점유라면 격리·제한·종료로 영향 감소 가능. 이 시험은 실제 급등 미입증 | NOT_VERIFIED |
 | [E14](answers.md#b4-2-e14) | 상호 배제, 점유 대기, 비선점, 순환 대기. 두 자원 보유·요청 관계를 그림으로 설명 | NOT_VERIFIED |
 | [E15](answers.md#b4-2-e15) | 두 워커의 보유·대기 로그로 순환 관계 연결; 워커 이름과 LWP 일대일 매핑 미확인 | NOT_VERIFIED |
-| [E16](answers.md#b4-2-e16) | 같은 PID와 시작 시각의 RSS 증가율·지속 관측을 경보로 제안. 오탐 검증 별도 | NOT_VERIFIED |
+| [E16](answers.md#b4-2-e16) | 신규 monitor.sh로 같은 PID·시작 틱의 RSS 증가율·연속 경보 구현. [운영 연동 제안](2026-12-17-naeto-remediation.md#e16-운영-관제-개선), 제공 앱 오탐 검증 별도 | NOT_VERIFIED |
 | [E17](answers.md#b4-2-e17) | 서비스 영향이 판단 기준. 교착상태는 PID 생존으로 장애가 숨을 수 있어 위험. 실제 운영 치명도 미측정 | NOT_VERIFIED |
 | [E18](answers.md#b4-2-e18) | 메모리 압력·서비스 영향 우선 확인, 가능하면 PID·스레드 증거 보존, 격리 및 복구. 동시 실측 없음 | NOT_VERIFIED |
 | [E19](answers.md#b4-2-e19) | 데이터 수명 관리, 작업량 제한, 공통 락 획득 순서. 제공 소스 미확인·개선 제안 | NOT_VERIFIED |
