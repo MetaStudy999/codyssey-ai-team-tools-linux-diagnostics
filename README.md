@@ -2,11 +2,11 @@
 
 컴퓨터가 갑자기 느려지거나 멈췄을 때 원인 찾아 고치기 — 메모리 누수, CPU 과점유, 교착상태를 관측하고 증거 기반 장애 보고서를 작성한다.
 
-> 현재 상태: 기존 필수 요구 기술 검증 4/6, 평가 기술·형식 검증 7/20. CPU 실제 PID 과점유는 BLOCKED(이전 실측 FAIL), 사용자는 2026-12-17 iMac OrbStack에서 정상 부트와 6개 장애 비교 시험을 수행했다(제공 출력 기반). 원시 파일 독립 검증, 구두·공식 평가는 미완료.
+> 현재 상태는 필수 기술 요구 4/6 PASS, 평가 기술·형식 7/20 PASS다. 2026-12-17 iMac OrbStack의 정상 부트와 장애 비교 6개 조건에서 보존한 126개 파일을 검증했다. CPU 실제 PID 과점유는 현장 실측 미충족으로 BLOCKED이며, 구두·공식 평가는 NOT_VERIFIED다.
 
 **기술 보완:** [IP01~IP10](harness/plans/ip01-ip10.md) · [증거 무결성](docs/evidence/integrity.md) · [최신 검증 기록](docs/evidence/2026-12-16-b4-2-integrity.md)
 
-**2026-12-17 현장 실습:** [현장 증거 색인](docs/evidence/2026-12-17-b4-2-user-field.md) · [새 보고서 3건](docs/reports/README.md#2026-12-17-사용자-현장-실습-보고서)
+**2026-12-17 현장 실습** [최종 현장 검증](docs/evidence/2026-12-17-b4-2-final-verification.md) · [평가 20문항 입문자 안내](docs/evaluation/2026-12-17-b4-2-field-review.md) · [기존 현장 증거 색인](docs/evidence/2026-12-17-b4-2-user-field.md) · [현장 보고서 3건](docs/reports/README.md#2026-12-17-사용자-현장-실습-보고서)
 
 **최종 평가 준비:** [6요구·20문항 현황](docs/evaluation/final-readiness.md) · [장애 보고서 3건](docs/reports/README.md) · [입문자 코드 해설](docs/evaluation/beginner-code-guide.md) · [발표·시연](docs/presentation/slides.md) · [제출 확인](docs/submission/final-checklist.md)
 
